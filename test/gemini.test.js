@@ -63,3 +63,32 @@ test("falla si la respuesta viene vacía o no hay clave", async () => {
   await assert.rejects(() => consultarGemini({ apiKey: "K", question: "q", history: [], sections, fetchImpl: empty }), /vacía/);
   await assert.rejects(() => consultarGemini({ apiKey: "", question: "q", history: [], sections }), /GEMINI_API_KEY/);
 });
+
+test("los modelos 3.x no reciben thinkingBudget", async () => {
+  const cap = {};
+  await consultarGemini({ apiKey: "K", model: "gemini-3.5-flash", question: "q", history: [], sections, fetchImpl: okFetch("ok", cap) });
+  assert.equal(cap.body.generationConfig.thinkingConfig, undefined);
+});
+
+test("si un modelo no existe (404) se prueba el siguiente y se recuerda el que funcionó", async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    if (url.includes("modelo-viejo")) return { ok: false, status: 404, text: async () => "not found" };
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "listo" }] } }] }) };
+  };
+  const args = { apiKey: "K", model: "modelo-viejo,modelo-nuevo", question: "q", history: [], sections, fetchImpl };
+  assert.equal(await consultarGemini(args), "listo");
+  assert.equal(calls.length, 2);
+  calls.length = 0;
+  assert.equal(await consultarGemini(args), "listo");
+  assert.equal(calls.length, 1, "la segunda vez va directo al modelo que funcionó");
+  assert.match(calls[0], /modelo-nuevo/);
+});
+
+test("una clave inválida (400) no prueba otros modelos", async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls++; return { ok: false, status: 400, text: async () => "API key not valid" }; };
+  await assert.rejects(() => consultarGemini({ apiKey: "mala", model: "a,b,c", question: "q", history: [], sections, fetchImpl }), /400/);
+  assert.equal(calls, 1);
+});
