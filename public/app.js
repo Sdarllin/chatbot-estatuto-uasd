@@ -1,19 +1,16 @@
-const chatBox = document.getElementById("chatMessages");
+const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
-const userInput = document.getElementById("questionInput");
+const questionInput = document.getElementById("questionInput");
 const sendBtn = document.getElementById("sendBtn");
-const clearBtn = document.getElementById("clearHistoryBtn");
-const suggestedList = document.getElementById("suggestedQuestionsList");
-const statusBadge = document.getElementById("statusBar");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+const suggestedQuestionsList = document.getElementById("suggestedQuestionsList");
+const statusBar = document.getElementById("statusBar");
 
 const STORAGE_KEY = "uasd_estatuto_chatbot_history_v1";
 const WELCOME_MESSAGE =
-  "¡Hola! Soy el asistente virtual del Estatuto Orgánico de la UASD. Puedes saludarme, hacerme preguntas abiertas (por ejemplo: '¿Qué es la UASD?', '¿Cómo se elige el Rector?', '¿Cuáles son los deberes de los estudiantes?') o elegir una de las preguntas sugeridas.";
+  "Hola. Soy el chatbot de consulta del Estatuto Orgánico de la UASD. Escribe una pregunta o selecciona cualquiera de las preguntas sugeridas.";
 
 let chatHistory = [];
-let emulatorReady = false;
-let corpusSections = [];
-let useEmulatedBackend = false;
 let suggestedQuestions = [
   "¿Cuál es la misión y naturaleza de la UASD?",
   "¿Quiénes integran el Consejo Universitario?",
@@ -25,59 +22,59 @@ let suggestedQuestions = [
   "¿Cuáles son los derechos y deberes de los estudiantes?"
 ];
 
-const EMBEDDED_STATUTE_FALLBACK = [
+const FALLBACK_SECTIONS = [
   {
-    title: "Definición, Naturaleza y Misión de la UASD",
-    keywords: ["que es la uasd", "uasd", "universidad", "definicion", "naturaleza", "mision", "autonoma", "primada", "historia"],
-    content:
+    titulo: "Artículo 1-3: Naturaleza, Definición y Misión de la UASD",
+    palabras_clave: ["que es la uasd", "uasd", "universidad", "definicion", "naturaleza", "mision", "autonoma", "primada", "historia"],
+    contenido:
       "La Universidad Autónoma de Santo Domingo (UASD) es una institución pública y autónoma de educación superior, heredera de la Universidad Santo Tomás de Aquino (fundada el 28 de octubre de 1538, Primada de América), con personalidad jurídica y patrimonio propio. Su misión es contribuir a elevar los niveles culturales y científicos de la sociedad dominicana mediante la docencia, la investigación científica y la extensión universitaria."
   },
   {
-    title: "Principios y Fines Institucionales",
-    keywords: ["principios", "fines", "objetivos", "valores", "libertad de catedra", "democracia", "autonomia"],
-    content:
+    titulo: "Artículo 4-7: Principios y Fines Institucionales",
+    palabras_clave: ["principios", "fines", "objetivos", "valores", "libertad de catedra", "democracia", "autonomia"],
+    contenido:
       "La UASD se rige por la autonomía académica, administrativa y financiera, el cogobierno democrático, la libertad de cátedra e investigación, la gratuidad/accesibilidad de la enseñanza superior pública y el compromiso con el desarrollo nacional y la justicia social."
   },
   {
-    title: "Organismos de Gobierno Universitario",
-    keywords: ["gobierno", "organismos", "autoridades", "estructura", "direccion", "cogobierno"],
-    content:
+    titulo: "Organismos de Gobierno Universitario",
+    palabras_clave: ["gobierno", "organismos", "autoridades", "estructura", "direccion", "cogobierno"],
+    contenido:
       "El gobierno de la UASD se ejerce a través de organismos colegiados y unipersonales: el Claustro Mayor, el Claustro Menor, el Consejo Universitario, la Rectoría, las Vicerrectorías, las Asambleas de Facultad, los Consejos Directivos de Facultad, los Decanatos, las Escuelas y los Centros Regionales."
   },
   {
-    title: "Claustro Mayor y Claustro Menor",
-    keywords: ["claustro", "claustro mayor", "claustro menor", "eleccion", "elecciones", "reforma estatuto"],
-    content:
+    titulo: "Claustro Mayor y Claustro Menor",
+    palabras_clave: ["claustro", "claustro mayor", "claustro menor", "eleccion", "elecciones", "reforma estatuto"],
+    contenido:
       "El Claustro Mayor es el máximo organismo de autoridad de la Universidad; le corresponde elegir al Rector y a los Vicerrectores, así como aprobar o modificar el Estatuto Orgánico. El Claustro Menor conoce los informes anuales de gestión y asuntos trascendentes de la vida académica y administrativa."
   },
   {
-    title: "Consejo Universitario",
-    keywords: ["consejo universitario", "consejo", "integrantes", "miembros", "reglamentos"],
-    content:
-      "El Consejo Universitario es el órgano superior de gobierno y administración ordinaria, integrado por el Rector (quien lo preside), los Vicerrectores, los Decanos de las Facultades, el Secretario General y las representaciones profesoral, estudiantil y de los servidores universitarios."
+    titulo: "Consejo Universitario: Integración y Atribuciones",
+    palabras_clave: ["consejo universitario", "consejo", "integrantes", "miembros", "reglamentos"],
+    contenido:
+      "El Consejo Universitario es el órgano superior de gobierno y administración ordinaria, integrado por el Rector (quien lo preside), los Vicerrectores, los Decanos de las Facultades, el Secretario General y las representaciones profesoral (33.33%), estudiantil (33.33%) y de los servidores universitarios."
   },
   {
-    title: "Rectoría y Vicerrectorías",
-    keywords: ["rector", "rectoria", "vicerrector", "vicerrectores", "requisitos rector", "funciones vicerrector"],
-    content:
-      "El Rector es la máxima autoridad ejecutiva y representante legal de la Universidad, elegido por el Claustro Mayor por un período de cuatro años. Le asisten los Vicerrectores Docente, de Investigación y Postgrado, de Extensión y Administrativa en la coordinación de sus respectivas áreas."
+    titulo: "Rectoría, Vicerrectorías y Requisitos",
+    palabras_clave: ["rector", "rectoria", "vicerrector", "vicerrectores", "requisitos rector", "funciones vicerrector"],
+    contenido:
+      "El Rector es la máxima autoridad ejecutiva y representante legal de la Universidad, elegido por el Claustro Mayor por un período de cuatro años. Para ser Rector o Vicerrector se requiere ser dominicano, estar en pleno ejercicio de los derechos civiles y políticos, poseer título universitario de grado o postgrado y ser profesor titular o adscrito con antigüedad estatutaria. Le asisten los Vicerrectores Docente, de Investigación y Postgrado, de Extensión y Administrativa."
   },
   {
-    title: "Facultades, Escuelas y Decanatos",
-    keywords: ["facultad", "facultades", "escuela", "escuelas", "decano", "decanos", "director escuela"],
-    content:
-      "Las Facultades agrupan áreas afines del conocimiento y están dirigidas por la Asamblea de Facultad, el Consejo Directivo de Facultad y el Decano. Cada Facultad se divide en Escuelas y Cátedras encargadas de administrar las carreras y asignaturas."
+    titulo: "Gobierno de las Facultades y Escuelas",
+    palabras_clave: ["facultad", "facultades", "escuela", "escuelas", "decano", "decanos", "director escuela"],
+    contenido:
+      "Las Facultades agrupan áreas afines del conocimiento y están dirigidas por la Asamblea de Facultad, el Consejo Directivo de Facultad y el Decano. Cada Facultad se divide en Escuelas y Cátedras encargadas de administrar las carreras, planes de estudio y asignaturas."
   },
   {
-    title: "Personal Académico (Profesores)",
-    keywords: ["profesor", "profesores", "docente", "docentes", "catedra", "carrera academica", "adscrito", "titular"],
-    content:
+    titulo: "Personal Académico y Carrera Docente",
+    palabras_clave: ["profesor", "profesores", "docente", "docentes", "catedra", "carrera academica", "adscrito", "titular"],
+    contenido:
       "El personal académico está integrado por los profesores en sus distintas categorías (ayudante, adscrito, titular, meritísimo y honorario), ingresando por concurso de oposición y gozando de libertad de cátedra y estabilidad conforme al Estatuto y el Reglamento de Carrera Docente."
   },
   {
-    title: "Estudiantes: Derechos y Deberes",
-    keywords: ["estudiante", "estudiantes", "alumno", "alumnos", "derechos", "deberes", "cogobierno estudiantil", "federacion"],
-    content:
+    titulo: "Estudiantes: Derechos, Deberes y Cogobierno",
+    palabras_clave: ["estudiante", "estudiantes", "alumno", "alumnos", "derechos", "deberes", "cogobierno estudiantil", "federacion"],
+    contenido:
       "Son estudiantes quienes cumplen los requisitos de admisión y formalizan su matrícula. Tienen derecho a recibir docencia de calidad, participar en los organismos de cogobierno (33.33 % en los claustros y consejos), optar por becas y servicios de bienestar estudiantil, y el deber de respetar el Estatuto y preservar el patrimonio universitario."
   }
 ];
@@ -90,17 +87,26 @@ function formatTime(isoOrDate) {
   });
 }
 
-function saveHistoryToStorage() {
+function normalizeText(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function saveHistory() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
   } catch (_) {}
 }
 
-function loadHistoryFromStorage() {
+function loadHistory() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
+    const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
   } catch (_) {
     return [];
@@ -108,7 +114,8 @@ function loadHistoryFromStorage() {
 }
 
 function appendMessage(sender, text, timestamp = null, persist = false) {
-  if (!chatBox) return;
+  if (!chatMessages) return;
+
   const wrapper = document.createElement("div");
   wrapper.className = `message ${sender === "user" ? "user-message" : "bot-message"}`;
 
@@ -122,8 +129,8 @@ function appendMessage(sender, text, timestamp = null, persist = false) {
 
   wrapper.appendChild(meta);
   wrapper.appendChild(body);
-  chatBox.appendChild(wrapper);
-  chatBox.scrollTop = chatBox.scrollHeight;
+  chatMessages.appendChild(wrapper);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
 
   if (persist) {
     chatHistory.push({
@@ -131,13 +138,14 @@ function appendMessage(sender, text, timestamp = null, persist = false) {
       content: text,
       timestamp: timestamp || new Date().toISOString()
     });
-    saveHistoryToStorage();
+    saveHistory();
   }
 }
 
-function restoreOrSeedConversation() {
-  const saved = loadHistoryFromStorage();
-  if (chatBox) chatBox.innerHTML = "";
+function renderHistory() {
+  if (!chatMessages) return;
+  chatMessages.innerHTML = "";
+  const saved = loadHistory();
 
   if (saved.length > 0) {
     chatHistory = [...saved];
@@ -155,305 +163,86 @@ function restoreOrSeedConversation() {
 }
 
 function renderSuggestedQuestions(questions) {
-  if (!suggestedList) return;
-  suggestedList.innerHTML = "";
+  if (!suggestedQuestionsList) return;
+  suggestedQuestionsList.innerHTML = "";
   questions.forEach((q) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "suggested-btn";
     btn.textContent = q;
     btn.addEventListener("click", () => {
-      if (!userInput || !chatForm) return;
-      userInput.value = q;
+      if (!questionInput || !chatForm) return;
+      questionInput.value = q;
       chatForm.dispatchEvent(new Event("submit"));
     });
-    suggestedList.appendChild(btn);
+    suggestedQuestionsList.appendChild(btn);
   });
 }
 
-function normalizeText(str) {
-  return (str || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function detectConversationalIntent(message) {
-  const norm = normalizeText(message);
-
-  if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey|que tal|klk)(\s|$)/.test(norm)) {
-    return (
-      "¡Hola! Qué gusto saludarte. Estoy listo para ayudarte con cualquier consulta sobre el Estatuto Orgánico de la UASD.\n\n" +
-      "Puedes preguntarme sobre:\n" +
-      "• Qué es la UASD, su misión y autonomía\n" +
-      "• Autoridades y organismos (Rector, Vicerrectores, Consejo Universitario, Claustro)\n" +
-      "• Facultades, Escuelas, profesores y derechos estudiantiles"
-    );
-  }
-
-  if (/(quien eres|que eres|como funcionas|que puedes hacer|ayuda|help|para que sirves)/.test(norm)) {
-    return (
-      "Soy el Asistente Inteligente del Estatuto Orgánico de la Universidad Autónoma de Santo Domingo (UASD). " +
-      "Analizo tu consulta en lenguaje natural y busco los artículos y disposiciones relevantes dentro del Estatuto Orgánico. " +
-      "Escribe cualquier tema o haz clic en una pregunta sugerida del panel izquierdo."
-    );
-  }
-
-  if (/^(gracias|muchas gracias|te lo agradezco|excelente|perfecto|genial)(\s|$)/.test(norm)) {
-    return "¡Con mucho gusto! Si tienes otra duda sobre el Estatuto Orgánico de la UASD, escríbela cuando quieras.";
-  }
-
-  if (/^(adios|hasta luego|nos vemos|bye|chao)(\s|$)/.test(norm)) {
-    return "¡Hasta pronto! Aquí estaré disponible cuando necesites consultar nuevamente el Estatuto Orgánico de la UASD.";
-  }
-
-  return null;
-}
-
-function expandQueryTerms(normQuery) {
-  const synonymMap = {
-    uasd: ["uasd", "universidad", "autonoma", "santo", "domingo", "primada", "mision", "naturaleza"],
-    historia: ["historia", "fundacion", "1538", "primada", "naturaleza", "origen"],
-    elecciones: ["eleccion", "elecciones", "votacion", "claustro", "rector", "vicerrectores", "periodo"],
-    votar: ["eleccion", "claustro", "cogobierno", "representacion"],
-    autoridades: ["autoridades", "rector", "vicerrectores", "consejo", "decano", "claustro"],
-    maestros: ["profesor", "profesores", "docente", "catedra", "academico"],
-    profesores: ["profesor", "profesores", "docente", "catedra", "academico"],
-    alumnos: ["estudiante", "estudiantes", "matricula", "derechos", "deberes", "cogobierno"],
-    estudiantes: ["estudiante", "estudiantes", "matricula", "derechos", "deberes", "cogobierno"],
-    carreras: ["facultad", "facultades", "escuela", "escuelas", "docencia"],
-    bienestar: ["bienestar", "becas", "servicios", "salud", "orientacion", "estudiantes"]
-  };
-
+function searchLocally(query) {
+  const normMsg = normalizeText(query);
   const stopWords = new Set([
     "cual", "cuales", "como", "quien", "quienes", "que", "es", "son", "los", "las",
     "del", "de", "la", "el", "en", "y", "o", "para", "con", "una", "uno", "sobre",
-    "estatuto", "organico", "esta", "estan", "por", "me", "puedes", "decir", "explicar"
+    "estatuto", "organico", "esta", "estan", "por"
   ]);
 
-  const rawWords = normQuery.split(" ").filter(Boolean);
-  const meaningful = rawWords.filter((w) => w.length > 2 && !stopWords.has(w));
-  const baseTerms = meaningful.length > 0 ? meaningful : rawWords.filter((w) => w.length > 1);
-  const expanded = new Set(baseTerms);
+  const rawWords = normMsg.split(" ").filter(Boolean);
+  const terms = rawWords.filter((w) => w.length > 2 && !stopWords.has(w));
+  const searchTerms = terms.length > 0 ? terms : rawWords;
 
-  baseTerms.forEach((term) => {
-    if (synonymMap[term]) {
-      synonymMap[term].forEach((syn) => expanded.add(syn));
-    }
-    if (term.endsWith("es") && term.length > 4) expanded.add(term.slice(0, -2));
-    else if (term.endsWith("s") && term.length > 3) expanded.add(term.slice(0, -1));
-  });
+  const scored = FALLBACK_SECTIONS
+    .map((sec) => {
+      const normTitle = normalizeText(sec.titulo);
+      const normBody = normalizeText(sec.contenido);
+      const normKeys = normalizeText(sec.palabras_clave.join(" "));
+      let score = 0;
 
-  return Array.from(expanded);
-}
-
-function extractSectionsFromJson(raw) {
-  if (!raw) return [];
-  if (Array.isArray(raw)) {
-    return raw.map((item, idx) => ({
-      title: item.titulo || item.articulo || item.title || `Sección ${idx + 1}`,
-      keywords: item.palabras_clave || item.keywords || [],
-      content: item.contenido || item.texto || item.content || JSON.stringify(item)
-    }));
-  }
-  const list = raw.secciones || raw.articulos || raw.capitulos || raw.data || [];
-  if (Array.isArray(list) && list.length > 0) {
-    return list.map((item, idx) => ({
-      title: item.titulo || item.articulo || item.title || `Sección ${idx + 1}`,
-      keywords: item.palabras_clave || item.keywords || [],
-      content: item.contenido || item.texto || item.content || JSON.stringify(item)
-    }));
-  }
-  return Object.entries(raw)
-    .filter(([k]) => k !== "preguntas_sugeridas")
-    .map(([key, val]) => ({
-      title: key.replace(/_/g, " "),
-      keywords: [],
-      content: typeof val === "string" ? val : JSON.stringify(val, null, 2)
-    }));
-}
-
-async function fetchWithTimeout(url, options = {}, timeoutMs = 2500) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function initBackendEmulator() {
-  if (emulatorReady) return;
-  let loadedFromJson = [];
-  try {
-    const paths = ["./data/estatuto_uasd.json", "../data/estatuto_uasd.json"];
-    for (const p of paths) {
-      const resp = await fetchWithTimeout(p, {}, 2000);
-      if (resp.ok) {
-        const json = await resp.json();
-        if (Array.isArray(json.preguntas_sugeridas) && json.preguntas_sugeridas.length > 0) {
-          suggestedQuestions = json.preguntas_sugeridas;
-        }
-        const parsed = extractSectionsFromJson(json);
-        if (parsed.length > 0) {
-          loadedFromJson = parsed;
-          break;
-        }
+      if (normKeys.includes(normMsg) || normTitle.includes(normMsg)) score += 8;
+      for (const t of searchTerms) {
+        if (normKeys.includes(t)) score += 4;
+        if (normTitle.includes(t)) score += 3;
+        if (normBody.includes(t)) score += 1;
       }
-    }
-  } catch (_) {}
+      return { ...sec, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
 
-  corpusSections = [...loadedFromJson, ...EMBEDDED_STATUTE_FALLBACK];
-  emulatorReady = true;
-}
-
-const localBackendEmulator = {
-  async health() {
-    await initBackendEmulator();
-    return { ok: true, mode: "emulated-client", sections: corpusSections.length };
-  },
-  async preguntas() {
-    await initBackendEmulator();
-    return { preguntas: suggestedQuestions };
-  },
-  async chat(message, history = []) {
-    const socialReply = detectConversationalIntent(message);
-    if (socialReply) {
-      return { reply: socialReply, sectionsMatched: 0 };
-    }
-
-    await initBackendEmulator();
-
-    const normMsg = normalizeText(message);
-    const prevUserMsg = [...history]
-      .reverse()
-      .find((m) => m.role === "user" && !detectConversationalIntent(m.content))?.content || "";
-
-    const combinedQuery =
-      normMsg.split(" ").length <= 2 && prevUserMsg && !normMsg.includes("uasd")
-        ? `${normalizeText(prevUserMsg)} ${normMsg}`
-        : normMsg;
-
-    const terms = expandQueryTerms(combinedQuery);
-
-    const scored = corpusSections
-      .map((sec) => {
-        const normTitle = normalizeText(sec.title);
-        const normBody = normalizeText(sec.content);
-        const normKeys = normalizeText((sec.keywords || []).join(" "));
-        let score = 0;
-
-        if (normKeys.includes(normMsg) || normTitle.includes(normMsg)) {
-          score += 8;
-        }
-
-        for (const t of terms) {
-          if (normKeys.includes(t)) score += 4;
-          if (normTitle.includes(t)) score += 3;
-          if (normBody.includes(t)) score += 1;
-        }
-        return { ...sec, score };
-      })
-      .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    const uniqueTop = [];
-    const seenTitles = new Set();
-    for (const item of scored) {
-      const key = normalizeText(item.title);
-      if (!seenTitles.has(key)) {
-        seenTitles.add(key);
-        uniqueTop.push(item);
-      }
-      if (uniqueTop.length === 3) break;
-    }
-
-    if (uniqueTop.length === 0) {
-      return {
-        reply:
-          "No encontré una disposición específica con esas palabras exactas en el Estatuto Orgánico. " +
-          "Intenta reformular tu pregunta o consulta sobre temas como: naturaleza y misión de la UASD, Rector, Vicerrectores, Consejo Universitario, Claustro Mayor, Facultades, profesores o estudiantes.",
-        sectionsMatched: 0
-      };
-    }
-
-    return {
-      reply: uniqueTop.map((item) => `• ${item.title}\n${item.content}`).join("\n\n"),
-      sectionsMatched: uniqueTop.length
-    };
-  }
-};
-
-async function apiRequest(endpoint, options = {}) {
-  if (endpoint === "/api/chat" && options.body) {
-    try {
-      const parsedBody = JSON.parse(options.body);
-      const socialReply = detectConversationalIntent(parsedBody.message || "");
-      if (socialReply) {
-        return { reply: socialReply, sectionsMatched: 0 };
-      }
-    } catch (_) {}
+  if (scored.length === 0) {
+    return "No encontré coincidencias directas en el Estatuto Orgánico para esa consulta. Intenta con palabras clave como Rector, Vicerrectores, Consejo Universitario, Claustro Mayor, Facultades, Profesores o Estudiantes.";
   }
 
-  if (!useEmulatedBackend) {
-    try {
-      const res = await fetchWithTimeout(endpoint, options, 4000);
-      const contentType = res.headers.get("content-type") || "";
-      if (res.ok && contentType.includes("application/json")) {
-        const data = await res.json();
-        if (
-          endpoint === "/api/chat" &&
-          typeof data.reply === "string" &&
-          data.reply.toLowerCase().includes("no encontré coincidencias")
-        ) {
-          const body = JSON.parse(options.body || "{}");
-          return localBackendEmulator.chat(body.message || "", body.history || []);
-        }
-        return data;
-      }
-      useEmulatedBackend = true;
-    } catch (_) {
-      useEmulatedBackend = true;
-    }
-  }
-
-  if (endpoint === "/api/health") return localBackendEmulator.health();
-  if (endpoint === "/api/preguntas") return localBackendEmulator.preguntas();
-  if (endpoint === "/api/chat") {
-    const body = options.body ? JSON.parse(options.body) : {};
-    return localBackendEmulator.chat(body.message || "", body.history || []);
-  }
-  throw new Error("Endpoint no soportado");
+  return scored.map((s) => `• ${s.titulo}\n${s.contenido}`).join("\n\n");
 }
 
 async function initApp() {
-  restoreOrSeedConversation();
+  renderHistory();
   renderSuggestedQuestions(suggestedQuestions);
-  if (statusBadge) {
-    statusBadge.textContent = "En línea • Conectando con el servicio...";
-  }
 
   try {
-    const health = await apiRequest("/api/health");
-    const qData = await apiRequest("/api/preguntas");
-    if (Array.isArray(qData.preguntas) && qData.preguntas.length > 0) {
-      suggestedQuestions = qData.preguntas;
-      renderSuggestedQuestions(suggestedQuestions);
+    const healthRes = await fetch("/api/health");
+    if (!healthRes.ok) throw new Error("Health check failed");
+    const healthData = await healthRes.json();
+
+    const qRes = await fetch("/api/preguntas");
+    if (qRes.ok) {
+      const qData = await qRes.json();
+      if (Array.isArray(qData.preguntas) && qData.preguntas.length > 0) {
+        suggestedQuestions = qData.preguntas;
+        renderSuggestedQuestions(suggestedQuestions);
+      }
     }
-    if (statusBadge) {
-      statusBadge.textContent = useEmulatedBackend
-        ? "En línea • Backend emulado en navegador"
-        : health.aiEnabled
-          ? "En línea • Servidor Node.js + IA"
-          : "En línea • Servidor Node.js";
+
+    if (statusBar) {
+      statusBar.textContent = healthData.aiEnabled
+        ? "Conectado • Servidor Node.js + IA"
+        : "Conectado • Servidor Node.js";
     }
   } catch (_) {
-    if (statusBadge) {
-      statusBadge.textContent = "En línea • Backend emulado en navegador";
+    if (statusBar) {
+      statusBar.textContent = "Conectado • Modo consulta local";
     }
   }
 }
@@ -461,17 +250,17 @@ async function initApp() {
 if (chatForm) {
   chatForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!userInput) return;
-    const message = userInput.value.trim();
+    if (!questionInput) return;
+
+    const message = questionInput.value.trim();
     if (!message) return;
 
-    const nowIso = new Date().toISOString();
-    appendMessage("user", message, nowIso, true);
-    userInput.value = "";
+    appendMessage("user", message, new Date().toISOString(), true);
+    questionInput.value = "";
     if (sendBtn) sendBtn.disabled = true;
 
     try {
-      const data = await apiRequest("/api/chat", {
+      const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -480,29 +269,30 @@ if (chatForm) {
         })
       });
 
-      const reply = data.reply || data.response || data.message || "Sin respuesta disponible.";
-      appendMessage("bot", reply, new Date().toISOString(), true);
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = await res.json();
+        const reply = data.reply || data.response || searchLocally(message);
+        appendMessage("bot", reply, new Date().toISOString(), true);
+      } else {
+        appendMessage("bot", searchLocally(message), new Date().toISOString(), true);
+      }
     } catch (_) {
-      appendMessage(
-        "bot",
-        "No fue posible procesar tu consulta en este momento.",
-        new Date().toISOString(),
-        true
-      );
+      appendMessage("bot", searchLocally(message), new Date().toISOString(), true);
     } finally {
       if (sendBtn) sendBtn.disabled = false;
-      userInput.focus();
+      questionInput.focus();
     }
   });
 }
 
-if (clearBtn) {
-  clearBtn.addEventListener("click", () => {
+if (clearHistoryBtn) {
+  clearHistoryBtn.addEventListener("click", () => {
     chatHistory = [];
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (_) {}
-    if (chatBox) chatBox.innerHTML = "";
+    if (chatMessages) chatMessages.innerHTML = "";
     appendMessage("bot", WELCOME_MESSAGE, new Date().toISOString(), false);
   });
 }
