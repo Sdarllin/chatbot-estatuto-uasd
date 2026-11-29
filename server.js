@@ -1,143 +1,102 @@
+const express = require("express");
 const fs = require("fs");
 const path = require("path");
 
-const { loadEnvFile } = require("./lib/env.js");
-loadEnvFile(path.join(__dirname, ".env"));
-
-const express = require("express");
-const Retrieval = require("./public/retrieval.js");
-const { consultarGemini, sanitizeHistory, DEFAULT_MODELS } = require("./lib/gemini.js");
-
 const app = express();
 const PORT = process.env.PORT || 10000;
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || DEFAULT_MODELS;
-const MAX_MESSAGE_LENGTH = 800;
 
-app.set("trust proxy", 1); // detrás de Render/Heroku/etc. para que req.ip sea la IP real
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/data", express.static(path.join(__dirname, "data"))); // permite el modo sin servidor del navegador
 
 const DATA_PATH = path.join(__dirname, "data", "estatuto_uasd.json");
 let estatutoData = { preguntas_sugeridas: [], secciones: [] };
 
 try {
-  estatutoData = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
+  const raw = fs.readFileSync(DATA_PATH, "utf-8");
+  estatutoData = JSON.parse(raw);
 } catch (err) {
   console.error("Error cargando data/estatuto_uasd.json:", err.message);
 }
 
-// Límite simple por IP (en memoria) para no agotar la cuota de la API de IA.
-const RATE_WINDOW_MS = 60 * 1000;
-const RATE_MAX = 20;
-const hits = new Map();
-function chatLimiter(req, res, next) {
-  const now = Date.now();
-  const ip = req.ip || "unknown";
-  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (recent.length >= RATE_MAX) {
-    return res.status(429).json({ error: "Demasiadas consultas. Espera un minuto e inténtalo de nuevo." });
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  next();
+function normalizeText(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, list] of hits) {
-    const fresh = list.filter((t) => now - t < RATE_WINDOW_MS);
-    if (fresh.length) hits.set(ip, fresh);
-    else hits.delete(ip);
-  }
-}, RATE_WINDOW_MS).unref();
 
 app.get("/api/health", (req, res) => {
   res.json({
     ok: true,
-    aiEnabled: Boolean(GEMINI_API_KEY),
+    aiEnabled: Boolean(process.env.OPENAI_API_KEY),
     sections: Array.isArray(estatutoData.secciones) ? estatutoData.secciones.length : 0
   });
 });
 
 app.get("/api/preguntas", (req, res) => {
   res.json({
-    preguntas: estatutoData.preguntas_sugeridas || [],
-    grupos: estatutoData.grupos || []
+    preguntas: estatutoData.preguntas_sugeridas || []
   });
 });
 
-app.post("/api/chat", chatLimiter, async (req, res) => {
-  const body = req.body || {};
-  const message = typeof body.message === "string" ? body.message.trim() : "";
+app.post("/api/chat", (req, res) => {
+  const { message = "" } = req.body || {};
+  const trimmed = String(message).trim();
 
-  if (!message) {
+  if (!trimmed) {
     return res.status(400).json({ error: "El mensaje no puede estar vacío." });
   }
-  if (message.length > MAX_MESSAGE_LENGTH) {
-    return res.status(400).json({ error: `El mensaje no puede superar ${MAX_MESSAGE_LENGTH} caracteres.` });
+
+  const normMsg = normalizeText(trimmed);
+  const stopWords = new Set([
+    "cual", "cuales", "como", "quien", "quienes", "que", "es", "son", "los", "las",
+    "del", "de", "la", "el", "en", "y", "o", "para", "con", "una", "uno", "sobre",
+    "estatuto", "organico", "esta", "estan", "por"
+  ]);
+
+  const rawWords = normMsg.split(" ").filter(Boolean);
+  const terms = rawWords.filter((w) => w.length > 2 && !stopWords.has(w));
+  const searchTerms = terms.length > 0 ? terms : rawWords;
+
+  const sections = estatutoData.secciones || [];
+  const scored = sections
+    .map((sec) => {
+      const normTitle = normalizeText(sec.titulo);
+      const normBody = normalizeText(sec.contenido);
+      const normKeys = normalizeText((sec.palabras_clave || []).join(" "));
+      let score = 0;
+
+      if (normKeys.includes(normMsg) || normTitle.includes(normMsg)) score += 8;
+      for (const t of searchTerms) {
+        if (normKeys.includes(t)) score += 4;
+        if (normTitle.includes(t)) score += 3;
+        if (normBody.includes(t)) score += 1;
+      }
+      return { ...sec, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  if (scored.length === 0) {
+    return res.json({
+      reply:
+        "No encontré coincidencias directas en el Estatuto Orgánico para esa consulta. Intenta con palabras clave como Rector, Vicerrectores, Consejo Universitario, Claustro Mayor, Facultades, Profesores o Estudiantes.",
+      sectionsMatched: 0
+    });
   }
 
-  const socialReply = Retrieval.detectConversationalIntent(message);
-  if (socialReply) {
-    return res.json({ reply: socialReply, sectionsMatched: 0, mode: "social" });
-  }
-
-  const history = sanitizeHistory(body.history);
-  const matches = Retrieval.recuperarContextoEstatuto(message, history, estatutoData.secciones || []);
-
-  if (matches.length === 0) {
-    return res.json({ reply: Retrieval.NO_MATCH_MESSAGE, sectionsMatched: 0, mode: "none" });
-  }
-
-  if (GEMINI_API_KEY) {
-    try {
-      const reply = await consultarGemini({
-        apiKey: GEMINI_API_KEY,
-        model: GEMINI_MODEL,
-        question: message,
-        history,
-        sections: matches
-      });
-      return res.json({
-        reply,
-        sectionsMatched: matches.length,
-        mode: "gemini",
-        sources: matches.map((s) => s.titulo)
-      });
-    } catch (err) {
-      console.error("Fallo al consultar Gemini; se usa el respaldo local:", err.message);
-    }
-  }
-
-  return res.json({
-    reply: Retrieval.generarRespuestaLocal(matches),
-    sectionsMatched: matches.length,
-    mode: "local",
-    sources: matches.map((s) => s.titulo),
-    sections: matches.map((s) => ({ titulo: s.titulo, contenido: s.contenido }))
-  });
-});
-
-// Cualquier otra ruta /api desconocida devuelve JSON, no el index.html.
-app.use("/api", (req, res) => {
-  res.status(404).json({ error: "Ruta no encontrada." });
+  const reply = scored.map((s) => `• ${s.titulo}\n${s.contenido}`).join("\n\n");
+  return res.json({ reply, sectionsMatched: scored.length });
 });
 
 app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// JSON mal formado o cuerpo demasiado grande -> respuesta JSON clara.
-app.use((err, req, res, next) => {
-  if (err && (err.type === "entity.parse.failed" || err.type === "entity.too.large")) {
-    return res.status(err.status || 400).json({ error: "Solicitud inválida." });
-  }
-  console.error(err);
-  res.status(500).json({ error: "Error interno del servidor." });
-});
-
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
-  console.log(GEMINI_API_KEY ? `IA activada (${GEMINI_MODEL})` : "IA desactivada: usando respaldo local (define GEMINI_API_KEY para activarla)");
 });
