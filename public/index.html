@@ -19,10 +19,13 @@
 
   <header class="masthead" id="masthead">
     <div class="masthead-inner">
-      <div class="letterhead">
-        <p class="university">Universidad Autónoma de Santo Domingo</p>
-        <p class="motto">Primada de América</p>
-        <p class="founded">Fundada el 28 de octubre de 1538</p>
+      <div class="identity">
+        <span id="crestSlot" class="crest-slot"></span>
+        <div class="letterhead">
+          <p class="university">Universidad Autónoma de Santo Domingo</p>
+          <p class="motto">Primada de América</p>
+          <p class="founded">Fundada el 28 de octubre de 1538</p>
+        </div>
       </div>
       <div class="masthead-actions">
         <button id="indexToggle" type="button" class="masthead-btn index-toggle" aria-expanded="false" aria-controls="questionIndex">
@@ -79,6 +82,33 @@
       </form>
     </main>
   </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Universidad Autónoma de Santo Domingo</p>
+        <p class="footer-motto">Primada de América</p>
+      </div>
+      <div class="footer-col">
+        <h2>Fuente</h2>
+        <p>
+          Estatuto Orgánico, edición actualizada 2012.
+          <a
+            href="https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Consultar el texto oficial en PDF</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h2>Alcance de las respuestas</h2>
+        <p>
+          Esta herramienta resume los artículos 1 al 130 con fines informativos y no sustituye el texto oficial
+          ni la interpretación de las autoridades universitarias.
+        </p>
+      </div>
+    </div>
+  </footer>
 
   <script src="retrieval.js"></script>
   <script src="app.js"></script>
