@@ -4,7 +4,7 @@
 - **Frontend:** HTML5, CSS3 (diseño responsivo con CSS Grid y Flexbox) y JavaScript (ES6+).
 - **Backend:** Node.js y Express.js para la API REST (`/api/chat`, `/api/preguntas`, `/api/health`) y el servicio de archivos estáticos.
 - **Base de Conocimiento:** Archivo JSON (`data/estatuto_uasd.json`) con 43 secciones temáticas que resumen los Artículos 1 al 130 del Estatuto Orgánico (edición 2012) y 35 preguntas sugeridas.
-- **Inteligencia Artificial:** API REST de Google Gemini (`gemini-2.5-flash`) más un motor de recuperación léxico (coincidencia de palabras clave con expansión de sinónimos) en el servidor.
+- **Inteligencia Artificial:** API REST de Google Gemini (por defecto `gemini-3.5-flash`, con respaldo automático a otros modelos configurables) más un motor de recuperación léxico (coincidencia de palabras clave con expansión de sinónimos) en el servidor.
 
 ## 2. Arquitectura del Sistema
 - `public/index.html`, `public/styles.css`, `public/app.js`: interfaz responsiva, panel lateral con 35 preguntas sugeridas, área de conversación y persistencia del historial en `localStorage`.
