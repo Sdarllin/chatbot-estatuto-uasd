@@ -10,6 +10,9 @@ on:
 jobs:
   test-backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chatbot-estatuto-uasd
 
     steps:
       - name: Clonar repositorio
@@ -19,7 +22,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Instalar dependencias
         run: npm install
