@@ -1,0 +1,180 @@
+{
+  "fuenteOficial": "https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf",
+  "preguntasSugeridas": [
+    "¿Qué es la Universidad Autónoma de Santo Domingo?",
+    "¿Cuál es la misión de la UASD?",
+    "¿Cuáles son los fines de la Universidad?",
+    "¿Cuáles son las funciones fundamentales de la UASD?",
+    "¿Qué establece el Estatuto sobre la autonomía universitaria?",
+    "¿Cuáles son los principios que orientan a la Universidad?",
+    "¿Cómo está organizada la Universidad?",
+    "¿Cuáles son los organismos de gobierno de la UASD?",
+    "¿Qué es el Claustro Mayor?",
+    "¿Qué es el Claustro Menor?",
+    "¿Qué es el Consejo Universitario?",
+    "¿Quiénes integran el Consejo Universitario?",
+    "¿Cuáles son las atribuciones del Consejo Universitario?",
+    "¿Cuáles son las funciones del Rector?",
+    "¿Cuáles son las funciones de los Vicerrectores?",
+    "¿Qué son las Facultades?",
+    "¿Cómo se organizan las Facultades?",
+    "¿Qué son los Consejos Directivos de Facultad?",
+    "¿Cuáles son las funciones de los Decanos?",
+    "¿Qué son las Escuelas?",
+    "¿Cuáles son las funciones de los Directores de Escuela?",
+    "¿Qué establece el Estatuto sobre los Recintos, Centros y Subcentros Universitarios?",
+    "¿Qué establece el Estatuto sobre el personal docente?",
+    "¿Cuáles son los derechos del personal docente?",
+    "¿Cuáles son los deberes del personal docente?",
+    "¿Qué establece el Estatuto sobre los estudiantes?",
+    "¿Cuáles son los derechos de los estudiantes?",
+    "¿Cuáles son los deberes de los estudiantes?",
+    "¿Qué establece el Estatuto sobre la representación estudiantil?",
+    "¿Qué establece el Estatuto sobre la investigación?",
+    "¿Qué establece el Estatuto sobre el postgrado?",
+    "¿Qué establece el Estatuto sobre la extensión universitaria?",
+    "¿Qué establece el Estatuto sobre el bienestar universitario?",
+    "¿Qué establece el Estatuto sobre el régimen disciplinario?",
+    "¿Qué establece el Estatuto sobre el patrimonio universitario?"
+  ],
+  "secciones": [
+    {
+      "id": "naturaleza-mision-fines",
+      "titulo": "Naturaleza, Misión, Fines y Funciones Fundamentales",
+      "keywords": [
+        "universidad autonoma de santo domingo",
+        "uasd",
+        "mision",
+        "fines",
+        "funciones fundamentales",
+        "docencia",
+        "investigacion",
+        "extension"
+      ],
+      "contenido": "La Universidad Autónoma de Santo Domingo (UASD) es una institución pública y autónoma de educación superior, con personalidad jurídica y patrimonio propio, heredera de la tradición primada en la isla de Santo Domingo. Su misión se orienta a formar profesionales críticos, éticos y competentes, generar y difundir conocimiento científico, humanístico y tecnológico, y contribuir al desarrollo sostenible y democrático de la sociedad dominicana. Sus fines incluyen la preservación y enriquecimiento de la cultura, la formación integral del ser humano, la creación científica y técnica y el servicio a la nación. Sus funciones fundamentales son la docencia, la investigación y la extensión universitaria."
+    },
+    {
+      "id": "autonomia-principios",
+      "titulo": "Autonomía Universitaria y Principios Orientadores",
+      "keywords": [
+        "autonomia universitaria",
+        "autonomia",
+        "principios",
+        "libertad de catedra",
+        "cogobierno",
+        "democracia",
+        "laicidad",
+        "pluralismo"
+      ],
+      "contenido": "El Estatuto Orgánico consagra la autonomía universitaria en los órdenes académico, administrativo, institucional, disciplinario y económico-financiero, garantizando la libertad de cátedra, de investigación y de pensamiento sin injerencias indebidas. Entre los principios que orientan a la UASD destacan el carácter público y democrático, la igualdad de oportunidades, el pluralismo ideológico, el respeto a los derechos humanos, la transparencia, la rendición de cuentas y la participación de los sectores universitarios."
+    },
+    {
+      "id": "organizacion-organismos-gobierno",
+      "titulo": "Organización General y Organismos de Gobierno",
+      "keywords": [
+        "organizada",
+        "organismos de gobierno",
+        "gobierno",
+        "claustro mayor",
+        "claustro menor",
+        "consejo universitario",
+        "integran",
+        "atribuciones"
+      ],
+      "contenido": "La UASD se organiza de forma descentralizada y participativa a través de organismos centrales de gobierno y estructuras académicas y territoriales. Los principales organismos de gobierno incluyen el Claustro Mayor (máximo órgano deliberativo y normativo de la Universidad, integrado por autoridades, representantes docentes, estudiantiles y empleados según el Estatuto), el Claustro Menor (órgano de consulta y decisión en asuntos académicos e institucionales de su competencia) y el Consejo Universitario (órgano ejecutivo y de dirección superior). El Consejo Universitario está integrado por el Rector (quien lo preside), los Vicerrectores, el Secretario General, los Decanos de Facultad y las representaciones reglamentarias de profesores, estudiantes y servidores universitarios; entre sus atribuciones están dictar reglamentos, aprobar planes y presupuestos, crear o suprimir unidades académicas conforme a la normativa y velar por el cumplimiento del Estatuto."
+    },
+    {
+      "id": "autoridades-ejecutivas",
+      "titulo": "Rectoría y Vicerrectorías",
+      "keywords": [
+        "rector",
+        "funciones del rector",
+        "vicerrectores",
+        "funciones de los vicerrectores",
+        "vicerrectoria",
+        "representacion legal"
+      ],
+      "contenido": "El Rector es la máxima autoridad ejecutiva y representante legal de la UASD; le corresponde dirigir y coordinar la gestión institucional, presidir el Claustro Mayor, el Claustro Menor y el Consejo Universitario, ejecutar sus resoluciones y velar por la marcha académica y administrativa. Los Vicerrectores (docente, de investigación y postgrado, de extensión y administrativo, según la estructura estatutaria) asisten al Rector y dirigen áreas sustantivas o de gestión específicas, coordinando políticas, programas y unidades bajo su ámbito."
+    },
+    {
+      "id": "facultades-escuelas",
+      "titulo": "Facultades, Consejos Directivos, Decanos y Escuelas",
+      "keywords": [
+        "facultades",
+        "organizan las facultades",
+        "consejos directivos de facultad",
+        "decanos",
+        "funciones de los decanos",
+        "escuelas",
+        "directores de escuela"
+      ],
+      "contenido": "Las Facultades son las unidades académicas mayores que agrupan áreas afines del conocimiento para impartir docencia, desarrollar investigación y realizar extensión. Se organizan mediante su Decanato, el Consejo Directivo de Facultad y las Escuelas que la integran. El Consejo Directivo de Facultad es el órgano de dirección de la Facultad y conoce asuntos académicos, curriculares y disciplinarios de su competencia. El Decano dirige y representa a la Facultad y preside su Consejo Directivo. Las Escuelas son las unidades básicas de organización académica y docente dentro de una Facultad, encargadas de administrar carreras, asignaturas y cátedras bajo la conducción de un Director de Escuela."
+    },
+    {
+      "id": "recintos-centros-subcentros",
+      "titulo": "Recintos, Centros y Subcentros Universitarios",
+      "keywords": [
+        "recintos",
+        "centros",
+        "subcentros",
+        "regionales",
+        "descentralizacion",
+        "provincias"
+      ],
+      "contenido": "Para garantizar el acceso a la educación superior en todo el territorio nacional, el Estatuto contempla los Recintos, Centros y Subcentros Universitarios como estructuras desconcentradas que reproducen y adaptan las funciones de docencia, investigación y extensión en distintas regiones y provincias, bajo la coordinación central y con autoridades locales designadas conforme al Estatuto y sus reglamentos."
+    },
+    {
+      "id": "personal-docente",
+      "titulo": "Personal Docente: Régimen, Derechos y Deberes",
+      "keywords": [
+        "personal docente",
+        "docentes",
+        "profesores",
+        "derechos del personal docente",
+        "deberes del personal docente",
+        "escalafon",
+        "libertad de catedra"
+      ],
+      "contenido": "El personal docente está integrado por los académicos que ejercen docencia e investigación conforme a las categorías y el escalafón establecidos por la Universidad. Sus derechos incluyen la libertad de cátedra e investigación, la estabilidad y carrera académica sujeta a evaluación, la remuneración justa, la capacitación y la participación en el gobierno universitario. Sus deberes comprenden cumplir los programas y horarios, impartir docencia con rigor y ética, investigar, evaluar objetivamente, respetar el Estatuto y los reglamentos y contribuir al prestigio institucional."
+    },
+    {
+      "id": "estudiantes-representacion",
+      "titulo": "Estudiantes y Representación Estudiantil",
+      "keywords": [
+        "estudiantes",
+        "derechos de los estudiantes",
+        "deberes de los estudiantes",
+        "representacion estudiantil",
+        "cogobierno estudiantil"
+      ],
+      "contenido": "Son estudiantes quienes cumplen los requisitos de admisión y matrícula en los programas de la UASD. Sus derechos incluyen recibir formación de calidad, expresar ideas, asociarse libremente, acceder a servicios y becas según normativa y contar con representación estudiantil en los organismos de gobierno universitario. Sus deberes incluyen cumplir el Estatuto y reglamentos, observar conducta ética y respetuosa, cumplir con sus obligaciones académicas y cuidar los bienes y espacios de la Universidad."
+    },
+    {
+      "id": "investigacion-postgrado-extension-bienestar",
+      "titulo": "Investigación, Postgrado, Extensión y Bienestar Universitario",
+      "keywords": [
+        "investigacion",
+        "postgrado",
+        "extension universitaria",
+        "bienestar universitario",
+        "vinculacion",
+        "sociedad"
+      ],
+      "contenido": "El Estatuto regula la investigación científica, humanística y tecnológica como función esencial vinculada a los problemas nacionales; el postgrado (especialidades, maestrías y doctorados) para la alta especialización profesional y académica; la extensión universitaria como vínculo bidireccional con la sociedad, la cultura y las comunidades; y el bienestar universitario como conjunto de servicios y programas de apoyo integral, salud, orientación y desarrollo para la comunidad uasdiana."
+    },
+    {
+      "id": "regimen-disciplinario-patrimonio",
+      "titulo": "Régimen Disciplinario y Patrimonio Universitario",
+      "keywords": [
+        "regimen disciplinario",
+        "sanciones",
+        "debido proceso",
+        "patrimonio universitario",
+        "bienes",
+        "presupuesto",
+        "finanzas"
+      ],
+      "contenido": "El régimen disciplinario establece las faltas y sanciones aplicables a miembros de la comunidad universitaria que infrinjan el Estatuto o las normas internas, garantizando el derecho de defensa y el debido proceso ante las instancias competentes. El patrimonio universitario está constituido por los bienes muebles e inmuebles, aportes del Estado, rentas propias, donaciones y derechos que pertenecen a la UASD, los cuales son inembargables o protegidos conforme a la ley y deben administrarse con transparencia y fines estrictamente institucionales."
+    }
+  ]
+}

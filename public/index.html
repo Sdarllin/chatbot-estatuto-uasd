@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Estatuto Orgánico UASD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-block">
+        <span class="badge">UASD • Estatuto Orgánico</span>
+        <h1>Asistente Inteligente del Estatuto Orgánico</h1>
+        <p class="subtitle">
+          Consulta en lenguaje natural basada en el documento oficial de la Universidad Autónoma de Santo Domingo.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a
+          class="doc-link"
+          href="https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver PDF Oficial
+        </a>
+        <button id="clearHistoryBtn" type="button" class="btn-secondary">
+          Limpiar historial
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="suggestions-panel" aria-label="Preguntas sugeridas">
+        <div class="panel-header">
+          <h2>Preguntas sugeridas</h2>
+          <p>Selecciona una pregunta para enviarla al chatbot.</p>
+        </div>
+        <div id="suggestedQuestionsList" class="suggestions-list"></div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Área de conversación">
+        <div id="statusBar" class="status-bar">Conectando con el servicio...</div>
+
+        <div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div>
+
+        <form id="chatForm" class="chat-form">
+          <label for="questionInput" class="sr-only">Escribe tu pregunta sobre el Estatuto Orgánico de la UASD</label>
+          <input
+            id="questionInput"
+            type="text"
+            placeholder="Escribe tu pregunta sobre el Estatuto Orgánico de la UASD..."
+            autocomplete="off"
+            maxlength="800"
+            required
+          />
+          <button id="sendBtn" type="submit" class="btn-primary">Enviar</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
