@@ -1,237 +1,164 @@
-require("dotenv").config();
 const express = require("express");
-const path = require("path");
 const fs = require("fs");
+const path = require("path");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const PORT = process.env.PORT || 10000;
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// Carga de la base de conocimiento estructurada del Estatuto Organico de la UASD
-const estatutoPath = path.join(__dirname, "data", "estatuto_uasd.json");
-let estatutoData = { secciones: [], preguntasSugeridas: [], fuenteOficial: "" };
+const DATA_PATH = path.join(__dirname, "data", "estatuto_uasd.json");
+let estatutoData = { preguntas_sugeridas: [], secciones: [] };
 
 try {
-  const raw = fs.readFileSync(estatutoPath, "utf8");
+  const raw = fs.readFileSync(DATA_PATH, "utf-8");
   estatutoData = JSON.parse(raw);
 } catch (err) {
   console.error("Error cargando data/estatuto_uasd.json:", err.message);
 }
 
-/**
- * Normaliza texto en minusculas y sin tildes para mejorar la busqueda semantica/lexica.
- */
-function normalizarTexto(texto = "") {
-  return texto
+function normalizeText(str) {
+  return (str || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-/**
- * Selecciona las secciones mas relevantes del Estatuto para la pregunta del usuario.
- */
-function recuperarContextoEstatuto(pregunta) {
-  const preguntaNorm = normalizarTexto(pregunta);
-  const tokens = preguntaNorm.split(/\s+/).filter((t) => t.length >= 3);
-
-  const puntuadas = estatutoData.secciones.map((sec) => {
-    let score = 0;
-    const contenidoNorm = normalizarTexto(`${sec.titulo} ${sec.contenido}`);
-
-    for (const kw of sec.keywords || []) {
-      const kwNorm = normalizarTexto(kw);
-      if (preguntaNorm.includes(kwNorm)) {
-        score += 6;
-      }
-    }
-
-    for (const token of tokens) {
-      if (contenidoNorm.includes(token)) {
-        score += 1;
-      }
-    }
-
-    return { seccion: sec, score };
-  });
-
-  puntuadas.sort((a, b) => b.score - a.score);
-  const relevantes = puntuadas.filter((item) => item.score > 0).slice(0, 3);
-
-  if (relevantes.length === 0) {
-    return estatutoData.secciones.slice(0, 2).map((s) => s.seccion);
-  }
-
-  return relevantes.map((item) => item.seccion);
-}
-
-/**
- * Genera respuesta de respaldo basada estrictamente en el contexto recuperado
- * cuando no hay API key configurada o el servicio externo no responde.
- */
-function generarRespuestaLocal(pregunta, secciones) {
-  const preguntaNorm = normalizarTexto(pregunta);
-  const tieneCoincidencia = secciones.some((sec) =>
-    (sec.keywords || []).some((kw) => preguntaNorm.includes(normalizarTexto(kw)))
-  );
-
-  if (!tieneCoincidencia) {
+function detectConversationalIntent(message) {
+  const norm = normalizeText(message);
+  if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey|que tal|klk)(\s|$)/.test(norm)) {
     return (
-      "No cuento con información suficiente en el contexto cargado del Estatuto Orgánico de la UASD para responder con precisión a esa consulta. " +
-      "Puedes consultar directamente el documento oficial en https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf o seleccionar una de las preguntas sugeridas sobre el Estatuto."
+      "¡Hola! Qué gusto saludarte. Soy el asistente del Estatuto Orgánico de la UASD.\n\n" +
+      "Puedes preguntarme sobre:\n" +
+      "• Qué es la UASD, su misión y autonomía\n" +
+      "• Autoridades y organismos (Rector, Vicerrectores, Consejo Universitario, Claustro)\n" +
+      "• Facultades, Escuelas, profesores y derechos estudiantiles"
     );
   }
-
-  const resumen = secciones
-    .map((s) => `**${s.titulo}:** ${s.contenido}`)
-    .join("\n\n");
-
-  return (
-    `${resumen}\n\n` +
-    `*Fuente: Estatuto Orgánico de la UASD (${estatutoData.fuenteOficial}).*`
-  );
+  if (/(quien eres|que eres|como funcionas|que puedes hacer|ayuda|help|para que sirves)/.test(norm)) {
+    return "Soy el Asistente Inteligente del Estatuto Orgánico de la Universidad Autónoma de Santo Domingo (UASD). Escribe cualquier consulta o selecciona una pregunta sugerida.";
+  }
+  if (/^(gracias|muchas gracias|te lo agradezco|excelente|perfecto|genial)(\s|$)/.test(norm)) {
+    return "¡Con mucho gusto! Si tienes otra consulta sobre el Estatuto Orgánico de la UASD, escríbela aquí.";
+  }
+  if (/^(adios|hasta luego|nos vemos|bye|chao)(\s|$)/.test(norm)) {
+    return "¡Hasta pronto! Aquí estaré cuando necesites consultar el Estatuto Orgánico de la UASD.";
+  }
+  return null;
 }
 
-/**
- * Invoca la API REST de Gemini con instruccion de apego estricto al Estatuto.
- */
-async function consultarGemini(pregunta, historial, secciones) {
-  const contextoTexto = secciones
-    .map((s, idx) => `[Fragmento ${idx + 1} - ${s.titulo}]\n${s.contenido}`)
-    .join("\n\n");
+function expandQueryTerms(normQuery) {
+  const synonymMap = {
+    uasd: ["uasd", "universidad", "autonoma", "santo", "domingo", "primada", "mision", "naturaleza"],
+    historia: ["historia", "fundacion", "1538", "primada", "naturaleza", "origen"],
+    elecciones: ["eleccion", "elecciones", "votacion", "claustro", "rector", "vicerrectores", "periodo"],
+    autoridades: ["autoridades", "rector", "vicerrectores", "consejo", "decano", "claustro"],
+    maestros: ["profesor", "profesores", "docente", "catedra", "academico"],
+    profesores: ["profesor", "profesores", "docente", "catedra", "academico"],
+    alumnos: ["estudiante", "estudiantes", "matricula", "derechos", "deberes", "cogobierno"],
+    estudiantes: ["estudiante", "estudiantes", "matricula", "derechos", "deberes", "cogobierno"],
+    carreras: ["facultad", "facultades", "escuela", "escuelas", "docencia"]
+  };
 
-  const systemInstruction = [
-    "Eres un asistente académico especializado exclusivamente en el Estatuto Orgánico de la Universidad Autónoma de Santo Domingo (UASD).",
-    "Responde en español de forma clara, breve, precisa y coherente.",
-    "Usa ÚNICAMENTE la información proporcionada en el contexto del Estatuto Orgánico de la UASD.",
-    "Si la pregunta pide un dato específico que no está respaldado por el contexto provisto o no guarda relación con el Estatuto Orgánico de la UASD, indícalo claramente y NO inventes artículos, números de artículos ni información externa.",
-    `Documento oficial de referencia: ${estatutoData.fuenteOficial}`
-  ].join(" ");
+  const stopWords = new Set([
+    "cual", "cuales", "como", "quien", "quienes", "que", "es", "son", "los", "las",
+    "del", "de", "la", "el", "en", "y", "o", "para", "con", "una", "uno", "sobre",
+    "estatuto", "organico", "esta", "estan", "por", "me", "puedes", "decir", "explicar"
+  ]);
 
-  const contents = [];
+  const rawWords = normQuery.split(" ").filter(Boolean);
+  const meaningful = rawWords.filter((w) => w.length > 2 && !stopWords.has(w));
+  const baseTerms = meaningful.length > 0 ? meaningful : rawWords.filter((w) => w.length > 1);
+  const expanded = new Set(baseTerms);
 
-  // Incluye historial reciente (maximo 6 mensajes anteriores) para mantener continuidad conversacional
-  const historialReciente = Array.isArray(historial) ? historial.slice(-6) : [];
-  for (const msg of historialReciente) {
-    if (msg && (msg.role === "user" || msg.role === "assistant") && typeof msg.text === "string") {
-      contents.push({
-        role: msg.role === "assistant" ? "model" : "user",
-        parts: [{ text: msg.text.slice(0, 1500) }]
-      });
+  baseTerms.forEach((term) => {
+    if (synonymMap[term]) {
+      synonymMap[term].forEach((syn) => expanded.add(syn));
     }
-  }
-
-  contents.push({
-    role: "user",
-    parts: [
-      {
-        text: `Contexto del Estatuto Orgánico de la UASD:\n${contextoTexto}\n\nPregunta del usuario:\n${pregunta}`
-      }
-    ]
+    if (term.endsWith("es") && term.length > 4) expanded.add(term.slice(0, -2));
+    else if (term.endsWith("s") && term.length > 3) expanded.add(term.slice(0, -1));
   });
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    GEMINI_MODEL
-  )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: systemInstruction }]
-      },
-      contents,
-      generationConfig: {
-        temperature: 0.2,
-        maxOutputTokens: 600
-      }
-    })
-  });
-
-  if (!response.ok) {
-    const errorBody = await response.text();
-    throw new Error(`Error HTTP ${response.status} desde Gemini API: ${errorBody}`);
-  }
-
-  const data = await response.json();
-  const textoRespuesta =
-    data?.candidates?.[0]?.content?.parts
-      ?.map((p) => p.text || "")
-      .join("")
-      .trim() || "";
-
-  if (!textoRespuesta) {
-    throw new Error("La respuesta de Gemini llegó vacía.");
-  }
-
-  return textoRespuesta;
+  return Array.from(expanded);
 }
 
-app.get("/api/health", (_req, res) => {
+app.get("/api/health", (req, res) => {
   res.json({
     ok: true,
-    aiConfigured: Boolean(GEMINI_API_KEY),
-    model: GEMINI_API_KEY ? GEMINI_MODEL : "fallback-local",
-    fuenteOficial: estatutoData.fuenteOficial
+    aiEnabled: Boolean(process.env.OPENAI_API_KEY),
+    sections: Array.isArray(estatutoData.secciones) ? estatutoData.secciones.length : 0
   });
 });
 
-app.get("/api/preguntas", (_req, res) => {
+app.get("/api/preguntas", (req, res) => {
   res.json({
-    preguntasSugeridas: estatutoData.preguntasSugeridas,
-    fuenteOficial: estatutoData.fuenteOficial
+    preguntas: estatutoData.preguntas_sugeridas || []
   });
 });
 
-app.post("/api/chat", async (req, res) => {
-  try {
-    const { message, history } = req.body || {};
+app.post("/api/chat", (req, res) => {
+  const { message = "", history = [] } = req.body || {};
+  const trimmed = String(message).trim();
 
-    if (typeof message !== "string" || !message.trim()) {
-      return res.status(400).json({
-        error: "Debes escribir una pregunta válida antes de enviar."
-      });
-    }
+  if (!trimmed) {
+    return res.status(400).json({ error: "El mensaje no puede estar vacío." });
+  }
 
-    const preguntaLimpia = message.trim().slice(0, 800);
-    const seccionesRelevantes = recuperarContextoEstatuto(preguntaLimpia);
+  const socialReply = detectConversationalIntent(trimmed);
+  if (socialReply) {
+    return res.json({ reply: socialReply, sectionsMatched: 0 });
+  }
 
-    if (!GEMINI_API_KEY) {
-      return res.json({
-        reply: generarRespuestaLocal(preguntaLimpia, seccionesRelevantes),
-        mode: "fallback-local",
-        sectionsUsed: seccionesRelevantes.map((s) => s.titulo)
-      });
-    }
+  const normMsg = normalizeText(trimmed);
+  const prevUserMsg = [...history]
+    .reverse()
+    .find((m) => m && m.role === "user" && !detectConversationalIntent(m.content || ""))?.content || "";
 
-    try {
-      const reply = await consultarGemini(preguntaLimpia, history, seccionesRelevantes);
-      return res.json({
-        reply,
-        mode: "gemini-api",
-        sectionsUsed: seccionesRelevantes.map((s) => s.titulo)
-      });
-    } catch (aiError) {
-      console.warn("Fallo en API de IA, usando respaldo local:", aiError.message);
-      return res.json({
-        reply: generarRespuestaLocal(preguntaLimpia, seccionesRelevantes),
-        mode: "fallback-local",
-        sectionsUsed: seccionesRelevantes.map((s) => s.titulo)
-      });
-    }
-  } catch (err) {
-    console.error("Error en /api/chat:", err);
-    return res.status(500).json({
-      error: "Ocurrió un error interno al procesar tu consulta."
+  const combinedQuery =
+    normMsg.split(" ").length <= 2 && prevUserMsg && !normMsg.includes("uasd")
+      ? `${normalizeText(prevUserMsg)} ${normMsg}`
+      : normMsg;
+
+  const terms = expandQueryTerms(combinedQuery);
+  const sections = estatutoData.secciones || [];
+
+  const scored = sections
+    .map((sec) => {
+      const normTitle = normalizeText(sec.titulo);
+      const normBody = normalizeText(sec.contenido);
+      const normKeys = normalizeText((sec.palabras_clave || []).join(" "));
+      let score = 0;
+
+      if (normKeys.includes(normMsg) || normTitle.includes(normMsg)) score += 8;
+      for (const t of terms) {
+        if (normKeys.includes(t)) score += 4;
+        if (normTitle.includes(t)) score += 3;
+        if (normBody.includes(t)) score += 1;
+      }
+      return { ...sec, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  if (scored.length === 0) {
+    return res.json({
+      reply:
+        "No encontré coincidencias directas para esa consulta en el Estatuto Orgánico. Prueba con palabras clave como Rector, Vicerrectores, Consejo Universitario, Claustro Mayor, Facultades, Profesores o Estudiantes.",
+      sectionsMatched: 0
     });
   }
+
+  const reply = scored.map((s) => `• ${s.titulo}\n${s.contenido}`).join("\n\n");
+  return res.json({ reply, sectionsMatched: scored.length });
+});
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 app.listen(PORT, () => {
