@@ -7,6 +7,8 @@ const suggestedList = document.getElementById("suggested-list");
 const statusBadge = document.getElementById("status-badge");
 
 const STORAGE_KEY = "uasd_estatuto_chatbot_history_v1";
+const WELCOME_MESSAGE =
+  "Hola. Soy el chatbot de consulta del Estatuto Orgánico de la UASD. Escribe una pregunta o selecciona cualquiera de las preguntas sugeridas.";
 
 let chatHistory = [];
 let emulatorReady = false;
@@ -57,9 +59,7 @@ function formatTime(isoOrDate) {
 function saveHistoryToStorage() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
-  } catch (_) {
-    // Ignorar errores de cuota o almacenamiento privado
-  }
+  } catch (_) {}
 }
 
 function loadHistoryFromStorage() {
@@ -74,6 +74,7 @@ function loadHistoryFromStorage() {
 }
 
 function appendMessage(sender, text, timestamp = null, persist = false) {
+  if (!chatBox) return;
   const wrapper = document.createElement("div");
   wrapper.className = `message ${sender === "user" ? "user-message" : "bot-message"}`;
 
@@ -100,20 +101,23 @@ function appendMessage(sender, text, timestamp = null, persist = false) {
   }
 }
 
-function restoreConversation() {
+function restoreOrSeedConversation() {
   const saved = loadHistoryFromStorage();
-  if (saved.length === 0) return;
+  if (chatBox) chatBox.innerHTML = "";
 
-  chatBox.innerHTML = "";
-  chatHistory = [...saved];
-  saved.forEach((item) => {
-    appendMessage(
-      item.role === "user" ? "user" : "bot",
-      item.content,
-      item.timestamp || null,
-      false
-    );
-  });
+  if (saved.length > 0) {
+    chatHistory = [...saved];
+    saved.forEach((item) => {
+      appendMessage(
+        item.role === "user" ? "user" : "bot",
+        item.content,
+        item.timestamp || null,
+        false
+      );
+    });
+  } else {
+    appendMessage("bot", WELCOME_MESSAGE, new Date().toISOString(), false);
+  }
 }
 
 function renderSuggestedQuestions(questions) {
@@ -125,6 +129,7 @@ function renderSuggestedQuestions(questions) {
     btn.className = "suggested-btn";
     btn.textContent = q;
     btn.addEventListener("click", () => {
+      if (!userInput || !chatForm) return;
       userInput.value = q;
       chatForm.dispatchEvent(new Event("submit"));
     });
@@ -163,12 +168,22 @@ function extractSectionsFromJson(raw) {
     }));
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 1500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function initBackendEmulator() {
   if (emulatorReady) return;
   try {
     const paths = ["./data/estatuto_uasd.json", "../data/estatuto_uasd.json"];
     for (const p of paths) {
-      const resp = await fetch(p);
+      const resp = await fetchWithTimeout(p, {}, 1500);
       if (resp.ok) {
         const json = await resp.json();
         if (Array.isArray(json.preguntas_sugeridas) && json.preguntas_sugeridas.length > 0) {
@@ -181,9 +196,7 @@ async function initBackendEmulator() {
         }
       }
     }
-  } catch (_) {
-    // Continúa con el corpus embebido
-  }
+  } catch (_) {}
 
   if (corpusSections.length === 0) {
     corpusSections = EMBEDDED_STATUTE_FALLBACK;
@@ -243,12 +256,8 @@ const localBackendEmulator = {
       };
     }
 
-    const formatted = scored
-      .map((item) => `• ${item.title}\n${item.content}`)
-      .join("\n\n");
-
     return {
-      reply: formatted,
+      reply: scored.map((item) => `• ${item.title}\n${item.content}`).join("\n\n"),
       sectionsMatched: scored.length
     };
   }
@@ -257,7 +266,7 @@ const localBackendEmulator = {
 async function apiRequest(endpoint, options = {}) {
   if (!useEmulatedBackend) {
     try {
-      const res = await fetch(endpoint, options);
+      const res = await fetchWithTimeout(endpoint, options, 1500);
       const contentType = res.headers.get("content-type") || "";
       if (res.ok && contentType.includes("application/json")) {
         return await res.json();
@@ -268,12 +277,8 @@ async function apiRequest(endpoint, options = {}) {
     }
   }
 
-  if (endpoint === "/api/health") {
-    return localBackendEmulator.health();
-  }
-  if (endpoint === "/api/preguntas") {
-    return localBackendEmulator.preguntas();
-  }
+  if (endpoint === "/api/health") return localBackendEmulator.health();
+  if (endpoint === "/api/preguntas") return localBackendEmulator.preguntas();
   if (endpoint === "/api/chat") {
     const body = options.body ? JSON.parse(options.body) : {};
     return localBackendEmulator.chat(body.message || "", body.history || []);
@@ -282,71 +287,78 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 async function initApp() {
-  restoreConversation();
-  try {
-    const health = await apiRequest("/api/health");
-    const qData = await apiRequest("/api/preguntas");
-    renderSuggestedQuestions(qData.preguntas || suggestedQuestions);
+  // Renderiza de inmediato para no quedarse en "Conectando con el servicio..."
+  restoreOrSeedConversation();
+  renderSuggestedQuestions(suggestedQuestions);
+  if (statusBadge) {
+    statusBadge.textContent = "En línea • Backend emulado en navegador";
+  }
 
+  try {
+    await apiRequest("/api/health");
+    const qData = await apiRequest("/api/preguntas");
+    if (Array.isArray(qData.preguntas) && qData.preguntas.length > 0) {
+      suggestedQuestions = qData.preguntas;
+      renderSuggestedQuestions(suggestedQuestions);
+    }
     if (statusBadge) {
       statusBadge.textContent = useEmulatedBackend
         ? "En línea • Backend emulado en navegador"
         : "En línea • Conectado a Node.js";
     }
-    if (!health.ok) throw new Error("Estado no OK");
   } catch (_) {
-    renderSuggestedQuestions(suggestedQuestions);
     if (statusBadge) {
       statusBadge.textContent = "En línea • Backend emulado en navegador";
     }
   }
 }
 
-chatForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const message = userInput.value.trim();
-  if (!message) return;
+if (chatForm) {
+  chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!userInput) return;
+    const message = userInput.value.trim();
+    if (!message) return;
 
-  const nowIso = new Date().toISOString();
-  appendMessage("user", message, nowIso, true);
-  userInput.value = "";
-  sendBtn.disabled = true;
+    const nowIso = new Date().toISOString();
+    appendMessage("user", message, nowIso, true);
+    userInput.value = "";
+    if (sendBtn) sendBtn.disabled = true;
 
-  try {
-    const data = await apiRequest("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message,
-        history: chatHistory.map(({ role, content }) => ({ role, content }))
-      })
-    });
+    try {
+      const data = await apiRequest("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          history: chatHistory.map(({ role, content }) => ({ role, content }))
+        })
+      });
 
-    const reply = data.reply || data.response || data.message || "Sin respuesta disponible.";
-    appendMessage("bot", reply, new Date().toISOString(), true);
-  } catch (_) {
-    appendMessage("bot", "No fue posible procesar tu consulta en este momento.", new Date().toISOString(), true);
-  } finally {
-    sendBtn.disabled = false;
-    userInput.focus();
-  }
-});
+      const reply = data.reply || data.response || data.message || "Sin respuesta disponible.";
+      appendMessage("bot", reply, new Date().toISOString(), true);
+    } catch (_) {
+      appendMessage(
+        "bot",
+        "No fue posible procesar tu consulta en este momento.",
+        new Date().toISOString(),
+        true
+      );
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
+      userInput.focus();
+    }
+  });
+}
 
 if (clearBtn) {
   clearBtn.addEventListener("click", () => {
     chatHistory = [];
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch (_) {
-      // Ignorar errores de almacenamiento
-    }
-    chatBox.innerHTML = "";
-    appendMessage(
-      "bot",
-      "Hola. Soy el chatbot de consulta del Estatuto Orgánico de la UASD. Escribe una pregunta o selecciona cualquiera de las preguntas sugeridas.",
-      new Date().toISOString(),
-      false
-    );
+    } catch (_) {}
+    if (chatBox) chatBox.innerHTML = "";
+    appendMessage("bot", WELCOME_MESSAGE, new Date().toISOString(), false);
   });
 }
 
