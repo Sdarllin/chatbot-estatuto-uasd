@@ -2,65 +2,85 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chatbot Estatuto Orgánico UASD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Estatuto Orgánico de la UASD – Consulta en lenguaje natural</title>
+  <meta name="description" content="Pregunta con tus palabras y recibe la respuesta con los artículos del Estatuto Orgánico de la Universidad Autónoma de Santo Domingo." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=UnifrakturCook:wght@700&display=swap"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-header">
-      <div class="brand-block">
-        <span class="badge">UASD • Estatuto Orgánico</span>
-        <h1>Asistente Inteligente del Estatuto Orgánico</h1>
-        <p class="subtitle">
-          Consulta en lenguaje natural basada en el documento oficial de la Universidad Autónoma de Santo Domingo.
-        </p>
+  <a class="skip-link" href="#questionInput">Ir al campo de pregunta</a>
+
+  <header class="masthead" id="masthead">
+    <div class="masthead-inner">
+      <div class="letterhead">
+        <p class="university">Universidad Autónoma de Santo Domingo</p>
+        <p class="motto">Primada de América</p>
+        <p class="founded">Fundada el 28 de octubre de 1538</p>
       </div>
-      <div class="header-actions">
+      <div class="masthead-actions">
+        <button id="indexToggle" type="button" class="masthead-btn index-toggle" aria-expanded="false" aria-controls="questionIndex">
+          Preguntas
+        </button>
         <a
-          class="doc-link"
+          class="masthead-btn"
           href="https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Ver PDF Oficial
+          Texto oficial en PDF
         </a>
-        <button id="clearHistoryBtn" type="button" class="btn-secondary">
-          Limpiar historial
-        </button>
+        <button id="clearHistoryBtn" type="button" class="masthead-btn">Nueva consulta</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="workspace">
-      <aside class="suggestions-panel" aria-label="Preguntas sugeridas">
-        <div class="panel-header">
-          <h2>Preguntas sugeridas</h2>
-          <p>Selecciona una pregunta para enviarla al chatbot.</p>
-        </div>
-        <div id="suggestedQuestionsList" class="suggestions-list"></div>
-      </aside>
+  <div class="layout">
+    <nav id="questionIndex" class="index" aria-label="Preguntas frecuentes">
+      <h2 class="index-title">Preguntas frecuentes</h2>
+      <div id="suggestedQuestionsList" class="index-groups"></div>
+    </nav>
 
-      <section class="chat-panel" aria-label="Área de conversación">
-        <div id="statusBar" class="status-bar">Conectando con el servicio...</div>
-
-        <div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div>
-
-        <form id="chatForm" class="chat-form">
-          <label for="questionInput" class="sr-only">Escribe tu pregunta sobre el Estatuto Orgánico de la UASD</label>
-          <input
-            id="questionInput"
-            type="text"
-            placeholder="Escribe tu pregunta sobre el Estatuto Orgánico de la UASD..."
-            autocomplete="off"
-            maxlength="800"
-            required
-          />
-          <button id="sendBtn" type="submit" class="btn-primary">Enviar</button>
-        </form>
+    <main class="conversation">
+      <section id="emptyState" class="intro">
+        <h1>¿Qué quieres saber del Estatuto Orgánico?</h1>
+        <p class="intro-lead">
+          Escribe tu pregunta con tus propias palabras. La respuesta llega con los artículos que la sustentan.
+        </p>
+        <p class="intro-try">Puedes empezar por una de estas:</p>
+        <ul id="starterList" class="starter-list"></ul>
       </section>
+
+      <div id="chatMessages" class="transcript" role="log" aria-live="polite" aria-label="Conversación"></div>
+
+      <form id="chatForm" class="composer">
+        <label for="questionInput" class="sr-only">Escribe tu pregunta sobre el Estatuto Orgánico de la UASD</label>
+        <div class="composer-row">
+          <textarea
+            id="questionInput"
+            rows="1"
+            placeholder="Escribe tu pregunta"
+            maxlength="800"
+            autocomplete="off"
+            required
+          ></textarea>
+          <button id="sendBtn" type="submit" class="send-btn">Enviar</button>
+        </div>
+        <p class="composer-note">
+          <span>Resume los artículos 1 al 130 (edición 2012). Para decisiones oficiales, consulta el texto vigente.</span>
+          <span id="statusBar" class="status">Conectando con el servicio...</span>
+        </p>
+      </form>
     </main>
   </div>
 
+  <script src="retrieval.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
