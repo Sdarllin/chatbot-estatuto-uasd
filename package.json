@@ -1,12 +1,10 @@
 {
   "name": "chatbot-estatuto-uasd",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "description": "Asistente Inteligente del Estatuto Orgánico de la Universidad Autónoma de Santo Domingo (UASD)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test",
-    "check:ia": "node scripts/check-gemini.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "express": "^4.19.2"
