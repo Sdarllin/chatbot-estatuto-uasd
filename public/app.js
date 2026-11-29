@@ -35,6 +35,24 @@ let questionGroups = [
   }
 ];
 
+/* Escudo oficial: si el usuario coloca public/escudo.svg (o .png), se muestra en el membrete. */
+function loadCrest() {
+  const slot = document.getElementById("crestSlot");
+  if (!slot) return;
+  const tryLoad = (files) => {
+    if (files.length === 0) return;
+    const img = new Image();
+    img.alt = "Escudo de la Universidad Autónoma de Santo Domingo";
+    img.onload = () => {
+      slot.appendChild(img);
+      syncMastheadHeight();
+    };
+    img.onerror = () => tryLoad(files.slice(1));
+    img.src = files[0];
+  };
+  tryLoad(["escudo.svg", "escudo.png"]);
+}
+
 /* ---------- Utilidades ---------- */
 
 // La altura del membrete cambia con el ancho y al cargar las fuentes; el índice y el scroll dependen de ella.
@@ -482,4 +500,5 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeIndex();
 });
 
+loadCrest();
 initApp();
