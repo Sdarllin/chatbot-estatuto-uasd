@@ -1,18 +1,32 @@
-# Chatbot Web Inteligente – Estatuto Orgánico de la UASD
+# Chatbot Web Inteligente — Estatuto Orgánico de la UASD
 
-Proyecto Final de **Laboratorio de Lenguaje de Programación III – Web**.
+Aplicación web full-stack en **Node.js + Express** con interfaz conversacional en HTML, CSS y JavaScript puro para consultar el Estatuto Orgánico de la Universidad Autónoma de Santo Domingo (UASD).
 
-## Requisitos
-- Node.js 18 o superior
-- Clave de API de Gemini (`GEMINI_API_KEY`) opcional (si no se configura, el servidor funciona en modo respaldo local basado en las secciones del Estatuto).
+## Estructura del Proyecto
 
-## Instalación y Ejecución
-```bash
-npm install
-cp .env.example .env
-npm start
+```text
+chatbot-estatuto-uasd/
+├── .github/workflows/ci.yml
+├── data/
+│   └── estatuto_uasd.json
+├── public/
+│   ├── app.js
+│   ├── index.html
+│   └── styles.css
+├── .gitignore
+├── package.json
+├── README.md
+└── server.js
 ```
-Abrir en el navegador: `http://localhost:3000`
 
-## Fuente Oficial
-- [Estatuto Orgánico de la UASD (PDF)](https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf)
+## Ejecución Local
+
+1. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+2. Iniciar el servidor:
+   ```bash
+   npm start
+   ```
+3. Abrir `http://localhost:10000` en el navegador.
