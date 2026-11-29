@@ -36,11 +36,21 @@ chatbot-estatuto-uasd/
 ## Ejecución Local
 
 1. Instalar dependencias: `npm install`
-2. (Opcional) Activar la IA: copiar `.env.example` a `.env` y completar `GEMINI_API_KEY`.
-3. Iniciar el servidor: `npm start`
-4. Abrir `http://localhost:10000` en el navegador.
+2. (Opcional) Activar la IA: copiar `.env.example` a `.env` y completar `GEMINI_API_KEY`
+   (clave gratuita en <https://aistudio.google.com/apikey>).
+3. Comprobar la clave: `npm run check:ia` (muestra una respuesta de ejemplo o el motivo del fallo).
+4. Iniciar el servidor: `npm start` (al arrancar indica si la IA quedó activada).
+5. Abrir `http://localhost:10000` en el navegador.
 
 Pruebas: `npm test`
+
+### Activar la IA en producción (Render u otro hosting)
+Define `GEMINI_API_KEY` como variable de entorno del servicio (no la subas al repositorio) y reinicia.
+El indicador al pie del chat pasa a «Respuestas redactadas con IA».
+
+### Escudo oficial
+Para mostrar el escudo en el membrete, copia el archivo oficial como `public/escudo.svg` (o `escudo.png`).
+No se incluye porque debe usarse la versión oficial de la Universidad.
 
 ## Variables de entorno
 
@@ -48,7 +58,7 @@ Pruebas: `npm test`
 |---|---|---|
 | `PORT` | Puerto del servidor | `10000` |
 | `GEMINI_API_KEY` | Clave de la API de Gemini (opcional) | — |
-| `GEMINI_MODEL` | Modelo de Gemini | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Modelo(s) de Gemini, separados por comas; se usa el siguiente si uno no está disponible | `gemini-3.5-flash,gemini-3.1-flash-lite,gemini-2.5-flash` |
 
 ## Alcance y fuente
 
