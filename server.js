@@ -1,30 +1,17 @@
 const fs = require("fs");
 const path = require("path");
 
-// Carga mínima de .env (sin dependencias). Las variables ya definidas en el entorno tienen prioridad.
-function loadEnvFile(file) {
-  try {
-    const raw = fs.readFileSync(file, "utf-8");
-    raw.split(/\r?\n/).forEach((line) => {
-      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-      if (!m || m[0].trim().startsWith("#")) return;
-      const value = m[2].replace(/^(['"])(.*)\1$/, "$2");
-      if (process.env[m[1]] === undefined) process.env[m[1]] = value;
-    });
-  } catch (_) {
-    /* .env es opcional */
-  }
-}
+const { loadEnvFile } = require("./lib/env.js");
 loadEnvFile(path.join(__dirname, ".env"));
 
 const express = require("express");
 const Retrieval = require("./public/retrieval.js");
-const { consultarGemini, sanitizeHistory } = require("./lib/gemini.js");
+const { consultarGemini, sanitizeHistory, DEFAULT_MODELS } = require("./lib/gemini.js");
 
 const app = express();
 const PORT = process.env.PORT || 10000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || DEFAULT_MODELS;
 const MAX_MESSAGE_LENGTH = 800;
 
 app.set("trust proxy", 1); // detrás de Render/Heroku/etc. para que req.ip sea la IP real
