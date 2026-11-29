@@ -1,130 +1,329 @@
 {
+  "fuente": "Estatuto Orgánico de la UASD, edición actualizada 2012 (modificaciones aprobadas por el Claustro Mayor el 30/08/2011, 25/01/2012 y 08/02/2012). Cubre los Artículos 1 al 130.",
   "preguntas_sugeridas": [
-    "¿Cuál es la misión y naturaleza de la UASD?",
-    "¿Quiénes integran el Consejo Universitario?",
-    "¿Cuáles son las funciones de los Vicerrectores?",
-    "¿Cómo se elige al Rector de la UASD?",
+    "¿Qué es la UASD y cuál es su naturaleza jurídica?",
+    "¿Cuál es la misión de la UASD?",
+    "¿Cuál es la visión de la UASD?",
+    "¿Cuáles son los valores de la UASD?",
+    "¿Se puede usar el nombre o los símbolos de la UASD con fines partidarios?",
+    "¿Cuáles son los organismos de gobierno de la UASD?",
+    "¿Cuáles son las Facultades de la UASD?",
+    "¿Qué son las Escuelas, las Cátedras y los Institutos?",
+    "¿Cómo está integrado el Claustro Mayor?",
     "¿Qué es el Claustro Mayor y cuáles son sus atribuciones?",
+    "¿Cómo está integrado el Claustro Menor y qué atribuciones tiene?",
+    "¿Quiénes integran el Consejo Universitario y cada cuánto se reúne?",
+    "¿Cuáles son las atribuciones del Consejo Universitario?",
+    "¿Cómo se elige al Rector de la UASD?",
     "¿Cuáles son los requisitos para ser Rector o Vicerrector?",
+    "¿Cuánto dura el mandato del Rector y puede reelegirse?",
+    "¿Cuáles son las atribuciones del Rector?",
+    "¿Cuáles son las funciones de los Vicerrectores?",
+    "¿Qué funciones tiene el Secretario General?",
     "¿Cómo está organizado el gobierno de las Facultades?",
-    "¿Cuáles son los derechos y deberes de los estudiantes?"
+    "¿Cuáles son los requisitos para ser Decano?",
+    "¿Cuáles son las atribuciones del Decano?",
+    "¿Cómo se elige al Director de una Escuela?",
+    "¿Cuáles son las categorías de profesores de la UASD?",
+    "¿Cómo se asciende a Profesor Adjunto o Titular?",
+    "¿Cómo funcionan los concursos de oposición para profesores?",
+    "¿Cuáles son las obligaciones de los profesores y cuándo pierden su docencia?",
+    "¿Qué se requiere para inscribirse como estudiante?",
+    "¿Cuáles son los derechos y deberes de los estudiantes?",
+    "¿Qué sanciones pueden recibir los estudiantes?",
+    "¿Cómo funciona la representación estudiantil?",
+    "¿Cómo funciona la Carrera Administrativa?",
+    "¿Cuáles son las fuentes de ingreso de la UASD?",
+    "¿Qué es el fuero universitario?",
+    "¿Cuáles son los símbolos y colores oficiales de la UASD?"
+  ],
+  "grupos": [
+    {
+      "nombre": "La Universidad",
+      "preguntas": [
+        "¿Qué es la UASD y cuál es su naturaleza jurídica?",
+        "¿Cuál es la misión de la UASD?",
+        "¿Cuál es la visión de la UASD?",
+        "¿Cuáles son los valores de la UASD?",
+        "¿Se puede usar el nombre o los símbolos de la UASD con fines partidarios?"
+      ]
+    },
+    {
+      "nombre": "Gobierno y organismos",
+      "preguntas": [
+        "¿Cuáles son los organismos de gobierno de la UASD?",
+        "¿Cuáles son las Facultades de la UASD?",
+        "¿Qué son las Escuelas, las Cátedras y los Institutos?",
+        "¿Cómo está integrado el Claustro Mayor?",
+        "¿Qué es el Claustro Mayor y cuáles son sus atribuciones?",
+        "¿Cómo está integrado el Claustro Menor y qué atribuciones tiene?",
+        "¿Quiénes integran el Consejo Universitario y cada cuánto se reúne?",
+        "¿Cuáles son las atribuciones del Consejo Universitario?"
+      ]
+    },
+    {
+      "nombre": "Rectoría y autoridades",
+      "preguntas": [
+        "¿Cómo se elige al Rector de la UASD?",
+        "¿Cuáles son los requisitos para ser Rector o Vicerrector?",
+        "¿Cuánto dura el mandato del Rector y puede reelegirse?",
+        "¿Cuáles son las atribuciones del Rector?",
+        "¿Cuáles son las funciones de los Vicerrectores?",
+        "¿Qué funciones tiene el Secretario General?"
+      ]
+    },
+    {
+      "nombre": "Facultades y escuelas",
+      "preguntas": [
+        "¿Cómo está organizado el gobierno de las Facultades?",
+        "¿Cuáles son los requisitos para ser Decano?",
+        "¿Cuáles son las atribuciones del Decano?",
+        "¿Cómo se elige al Director de una Escuela?"
+      ]
+    },
+    {
+      "nombre": "Profesorado",
+      "preguntas": [
+        "¿Cuáles son las categorías de profesores de la UASD?",
+        "¿Cómo se asciende a Profesor Adjunto o Titular?",
+        "¿Cómo funcionan los concursos de oposición para profesores?",
+        "¿Cuáles son las obligaciones de los profesores y cuándo pierden su docencia?"
+      ]
+    },
+    {
+      "nombre": "Estudiantes",
+      "preguntas": [
+        "¿Qué se requiere para inscribirse como estudiante?",
+        "¿Cuáles son los derechos y deberes de los estudiantes?",
+        "¿Qué sanciones pueden recibir los estudiantes?",
+        "¿Cómo funciona la representación estudiantil?"
+      ]
+    },
+    {
+      "nombre": "Administración y patrimonio",
+      "preguntas": [
+        "¿Cómo funciona la Carrera Administrativa?",
+        "¿Cuáles son las fuentes de ingreso de la UASD?",
+        "¿Qué es el fuero universitario?",
+        "¿Cuáles son los símbolos y colores oficiales de la UASD?"
+      ]
+    }
   ],
   "secciones": [
     {
-      "titulo": "Artículo 1-3: Naturaleza, Definición y Misión de la UASD",
-      "palabras_clave": [
-        "que es la uasd",
-        "uasd",
-        "universidad",
-        "definicion",
-        "naturaleza",
-        "mision",
-        "autonoma",
-        "primada",
-        "historia"
-      ],
-      "contenido": "La Universidad Autónoma de Santo Domingo (UASD) es una institución pública y autónoma de educación superior, heredera de la Universidad Santo Tomás de Aquino (fundada el 28 de octubre de 1538, Primada de América), con personalidad jurídica y patrimonio propio. Su misión es contribuir a elevar los niveles culturales y científicos de la sociedad dominicana mediante la docencia, la investigación científica y la extensión universitaria."
+      "titulo": "Artículos 1-3: Naturaleza, origen y definición de la UASD",
+      "palabras_clave": ["que es la uasd", "uasd", "universidad", "definicion", "naturaleza", "naturaleza juridica", "origen", "historia", "fundacion", "1538", "primada", "autonomia", "personeria juridica", "ley 5778", "ley 139-01", "santo tomas de aquino", "universidad nacional"],
+      "contenido": "La Universidad Autónoma de Santo Domingo (UASD) es continuación de la Universidad de Santo Tomás de Aquino, fundada el 28 de octubre de 1538 mediante la Bula «In Apostolatus Culmine» del Papa Paulo III. Es una institución pública y descentralizada del Estado, con autonomía garantizada por la Constitución y plena personería jurídica según la Ley 5778 (31 de diciembre de 1961), ratificada por la Ley 139-01 (13 de agosto de 2001); se sustenta en un modelo de Universidad Nacional (Art. 1). Une a profesores, estudiantes y servidores de apoyo a la labor académica (Art. 2). Es un patrimonio social público de alto interés estratégico, parte del Sistema Nacional de Educación Superior Estatal, integrada por la Sede Central, Recintos, Centros y Subcentros, y se gestiona bajo el régimen de autonomía con responsabilidad (Art. 3)."
     },
     {
-      "titulo": "Artículo 4-7: Principios y Fines Institucionales",
-      "palabras_clave": [
-        "principios",
-        "fines",
-        "objetivos",
-        "valores",
-        "libertad de catedra",
-        "democracia",
-        "autonomia"
-      ],
-      "contenido": "La UASD se rige por la autonomía académica, administrativa y financiera, el cogobierno democrático, la libertad de cátedra e investigación, la gratuidad/accesibilidad de la enseñanza superior pública y el compromiso con el desarrollo nacional y la justicia social."
+      "titulo": "Artículos 4-6: Modelo educativo, uso del nombre y espíritu universitario",
+      "palabras_clave": ["modelo educativo", "usar el nombre", "uso del nombre", "nombre de la universidad", "fines partidarios", "partidario", "partidista", "interes particular", "democracia", "justicia", "solidaridad", "corrientes del pensamiento", "pensamiento critico"],
+      "contenido": "El modelo educativo se sustenta en la docencia, la investigación y la extensión, y busca desarrollar la conciencia crítica y el pensamiento reflexivo y creativo (Art. 4). Ningún organismo o persona puede usar el nombre ni los símbolos de la Universidad, ni su condición de miembro de ella, para satisfacer intereses particulares de orientación partidaria, económica, religiosa o de otra índole (Art. 5). La vida universitaria se desenvuelve con espíritu de democracia, justicia y solidaridad humana, abierta a todas las corrientes del pensamiento, que se exponen y analizan de manera rigurosamente científica (Art. 6)."
     },
     {
-      "titulo": "Organismos de Gobierno Universitario",
-      "palabras_clave": [
-        "gobierno",
-        "organismos",
-        "autoridades",
-        "estructura",
-        "direccion",
-        "cogobierno"
-      ],
-      "contenido": "El gobierno de la UASD se ejerce a través de organismos colegiados y unipersonales: el Claustro Mayor, el Claustro Menor, el Consejo Universitario, la Rectoría, las Vicerrectorías, las Asambleas de Facultad, los Consejos Directivos de Facultad, los Decanatos, las Escuelas y los Centros Regionales."
+      "titulo": "Artículo 7: Misión de la UASD",
+      "palabras_clave": ["mision", "mision de la uasd", "proposito", "objetivo", "objetivos", "razon de ser"],
+      "contenido": "Según el Artículo 7, la misión de la Universidad es: contribuir a elevar los niveles culturales de la sociedad; buscar la verdad y proyectar un mejor porvenir de la sociedad dominicana, afianzando sus auténticos valores; formar críticamente investigadores, profesionales y técnicos en las ciencias, las humanidades y las artes para el desarrollo nacional sostenible; contribuir a una conciencia crítica-reflexiva en la sociedad; promover investigaciones científicas, humanísticas, tecnológicas y artísticas que mejoren las condiciones de la sociedad dominicana; difundir los ideales de paz, progreso, justicia social, equidad de género y respeto a los derechos humanos; actuar con ética y rigor científico e intelectual; fomentar la crítica y autocrítica; promover la racionalidad filosófica y científica, la sensibilidad artística, la innovación y la creatividad; e impulsar la defensa de los recursos naturales y del medio ambiente."
     },
     {
-      "titulo": "Claustro Mayor y Claustro Menor",
-      "palabras_clave": [
-        "claustro",
-        "claustro mayor",
-        "claustro menor",
-        "eleccion",
-        "elecciones",
-        "reforma estatuto"
-      ],
-      "contenido": "El Claustro Mayor es el máximo organismo de autoridad de la Universidad; le corresponde elegir al Rector y a los Vicerrectores, así como aprobar o modificar el Estatuto Orgánico. El Claustro Menor conoce los informes anuales de gestión y asuntos trascendentes de la vida académica y administrativa."
+      "titulo": "Artículo 8: Visión de la UASD",
+      "palabras_clave": ["vision", "vision de la uasd", "futuro", "excelencia", "liderazgo academico", "acreditacion"],
+      "contenido": "La visión (Art. 8) es ser una institución de excelencia y liderazgo académico, gestionada con eficiencia y acreditada nacional e internacionalmente, con personal docente, investigador y extensionista y egresados de alta calificación; creadora de conocimientos científicos y nuevas tecnologías; sustentada en valores; y reconocida por su contribución al desarrollo humano con equidad y al desarrollo de una sociedad democrática y solidaria."
     },
     {
-      "titulo": "Consejo Universitario: Integración y Atribuciones",
-      "palabras_clave": [
-        "consejo universitario",
-        "consejo",
-        "integrantes",
-        "miembros",
-        "reglamentos"
-      ],
-      "contenido": "El Consejo Universitario es el órgano superior de gobierno y administración ordinaria, integrado por el Rector (quien lo preside), los Vicerrectores, los Decanos de las Facultades, el Secretario General y las representaciones profesoral (33.33%), estudiantil (33.33%) y de los servidores universitarios."
+      "titulo": "Artículo 9: Valores de la UASD",
+      "palabras_clave": ["valores", "valores de la uasd", "principios", "dignidad humana", "etica"],
+      "contenido": "La Universidad se orienta al respeto y la defensa de la dignidad humana y se sustenta en diez valores (Art. 9): solidaridad, transparencia, verdad, igualdad, libertad, equidad, tolerancia, paz, responsabilidad y convivencia."
     },
     {
-      "titulo": "Rectoría, Vicerrectorías y Requisitos",
-      "palabras_clave": [
-        "rector",
-        "rectoria",
-        "vicerrector",
-        "vicerrectores",
-        "requisitos rector",
-        "funciones vicerrector"
-      ],
-      "contenido": "El Rector es la máxima autoridad ejecutiva y representante legal de la Universidad, elegido por el Claustro Mayor por un período de cuatro años. Para ser Rector o Vicerrector se requiere ser dominicano, estar en pleno ejercicio de los derechos civiles y políticos, poseer título universitario de grado o postgrado y ser profesor titular o adscrito con antigüedad estatutaria. Le asisten los Vicerrectores Docente, de Investigación y Postgrado, de Extensión y Administrativa."
+      "titulo": "Artículos 10-11: Orientación de las actividades y criterios rectores",
+      "palabras_clave": ["fines", "metas", "criterios", "actividades de la universidad", "criterio de autonomia", "criterio moral", "criterio nacional", "criterio economico", "independencia"],
+      "contenido": "Las actividades de la Universidad se dirigen fundamentalmente a: incrementar la educación al servicio de la nación; preparar profesionales en número adecuado a las necesidades de la sociedad; el adiestramiento técnico especializado; la investigación como medio de enseñanza y búsqueda de la verdad; la extensión cultural y científica; la capacitación del personal docente, investigador y extensionista; la promoción de la investigación de problemas nacionales y universales; la afirmación de los valores espirituales y los derechos humanos; y el intercambio cultural con universidades de todo el mundo (Art. 10). Los criterios que la rigen son, entre otros: nacional, regional y mundial; moral; de autonomía (fuero universitario e independencia administrativa, educativa, política, religiosa y económica); cualitativo; cuantitativo (educar a un número cada vez mayor de personas); y económico (mejor aprovechamiento de los recursos) (Art. 11)."
     },
     {
-      "titulo": "Gobierno de las Facultades y Escuelas",
-      "palabras_clave": [
-        "facultad",
-        "facultades",
-        "escuela",
-        "escuelas",
-        "decano",
-        "decanos",
-        "director escuela"
-      ],
-      "contenido": "Las Facultades agrupan áreas afines del conocimiento y están dirigidas por la Asamblea de Facultad, el Consejo Directivo de Facultad y el Decano. Cada Facultad se divide en Escuelas y Cátedras encargadas de administrar las carreras, planes de estudio y asignaturas."
+      "titulo": "Artículo 12: Quiénes integran la Universidad",
+      "palabras_clave": ["integrantes de la universidad", "comunidad universitaria", "quienes integran la universidad", "egresados", "personal administrativo", "personal academico"],
+      "contenido": "La Universidad está integrada por (Art. 12): sus instituciones culturales, científicas, artísticas y técnicas; el personal académico (docente, investigador y extensionista) de grado y posgrado, activo y jubilado; los estudiantes debidamente matriculados, de grado y posgrado; el personal administrativo, activo y jubilado; y los egresados."
     },
     {
-      "titulo": "Personal Académico y Carrera Docente",
-      "palabras_clave": [
-        "profesor",
-        "profesores",
-        "docente",
-        "docentes",
-        "catedra",
-        "carrera academica",
-        "adscrito",
-        "titular"
-      ],
-      "contenido": "El personal académico está integrado por los profesores en sus distintas categorías (ayudante, adscrito, titular, meritísimo y honorario), ingresando por concurso de oposición y gozando de libertad de cátedra y estabilidad conforme al Estatuto y el Reglamento de Carrera Docente."
+      "titulo": "Artículo 13: Estructura y organismos de gobierno",
+      "palabras_clave": ["gobierno", "organismos", "organismos de gobierno", "autoridades", "estructura", "direccion", "cogobierno", "colegiados", "unipersonales", "estructura academica", "estructura administrativa"],
+      "contenido": "La estructura de la Universidad es múltiple: de gobierno, académica y administrativa (Art. 13). Los organismos de gobierno son colegiados y unipersonales. Colegiados: Claustro Mayor, Claustro Menor, Consejo Universitario, Asambleas y Consejos Directivos de Facultad, Asambleas y Consejos Directivos de Recintos y Centros, Asambleas de las Escuelas y Subconsejos Directivos, Consejos de los Institutos, Asamblea de Cátedra, Consejos Generales de Posgrado, de Investigaciones Científicas y de Extensión, Comisiones de Investigación por Facultad, Consejo de Posgrado de Facultad y Comité Académico de Posgrado por Escuela. Unipersonales: Rectoría y Vicerrectorías, Secretaría General, Decanatos y Vicedecanatos, Direcciones de Recintos, Centros y Subcentros, de Escuelas y de Institutos, Coordinación de Cátedra, y las Direcciones de Posgrado e Investigaciones (general y por Facultad). La estructura académica incluye los niveles Técnico Superior, Grado y Posgrado."
     },
     {
-      "titulo": "Estudiantes: Derechos, Deberes y Cogobierno",
-      "palabras_clave": [
-        "estudiante",
-        "estudiantes",
-        "alumno",
-        "alumnos",
-        "derechos",
-        "deberes",
-        "cogobierno estudiantil",
-        "federacion"
-      ],
-      "contenido": "Son estudiantes quienes cumplen los requisitos de admisión y formalizan su matrícula. Tienen derecho a recibir docencia de calidad, participar en los organismos de cogobierno (33.33 % en los claustros y consejos), optar por becas y servicios de bienestar estudiantil, y el deber de respetar el Estatuto y preservar el patrimonio universitario."
+      "titulo": "Artículos 14-15: Facultades, Recintos, Centros y ejecución de resoluciones",
+      "palabras_clave": ["facultades", "facultades de la uasd", "cuantas facultades", "humanidades", "ciencias", "ingenieria", "arquitectura", "ciencias de la salud", "artes", "ciencias de la educacion", "juridicas", "economicas", "agronomicas", "veterinarias", "recintos", "centros", "subcentros"],
+      "contenido": "La función académica se lleva a cabo fundamentalmente a través de las Facultades, Recintos, Centros y Subcentros. Las nueve Facultades son (Art. 14): Humanidades; Ciencias; Ciencias Económicas y Sociales; Ciencias Jurídicas y Políticas; Ingeniería y Arquitectura; Ciencias de la Salud; Ciencias Agronómicas y Veterinarias; Artes; y Ciencias de la Educación. Los Recintos, Centros y Subcentros son aprobados por el Claustro Menor a propuesta del Consejo Universitario y se denominan «Universidad Autónoma de Santo Domingo» seguido del tipo y la ciudad. Las resoluciones del Claustro Mayor, el Claustro Menor y el Consejo Universitario las ejecuta el Rector; las de las Asambleas y Consejos Directivos de Facultad, los Decanos; las de las Escuelas, sus Directores (Art. 15)."
+    },
+    {
+      "titulo": "Artículos 16-19 y 21: Facultades, Escuelas, Cátedras e Institutos",
+      "palabras_clave": ["escuela", "escuelas", "catedra", "catedras", "instituto", "institutos", "unidad fundamental", "carreras", "programas de cuarto nivel", "asignaturas"],
+      "contenido": "Las Facultades son las unidades fundamentales de la Universidad y se constituyen con un mínimo de dos escuelas; su labor se organiza en Cátedras, Escuelas e Institutos (Art. 16). Las Escuelas son unidades académicas integradas por varias cátedras de una misma rama del saber; no habrá más de una Escuela por disciplina en la Universidad (Art. 17). Cada Escuela está adscrita a una Facultad, administra las carreras de grado y de nivel técnico superior, coordina las asignaturas que enseña en las distintas Facultades y en ella se originan los programas de cuarto nivel (Art. 18). La Cátedra es la unidad académica básica, responsable de la planificación, organización, supervisión, evaluación y control de la docencia, investigación y extensión; la integran los profesores a cargo de una o varias asignaturas (Art. 19). Los Institutos están adscritos a las Facultades y se dedican a la investigación y al perfeccionamiento de la docencia, fomentando nuevos conocimientos y tecnologías (Art. 21)."
+    },
+    {
+      "titulo": "Artículo 20: Ciclo Básico Común",
+      "palabras_clave": ["ciclo basico comun", "ciclo basico", "ciclo de formacion general", "ciclo profesionalizante", "plan de estudios"],
+      "contenido": "La Universidad establece un Ciclo Básico Común obligatorio para todas las carreras, además de un ciclo de formación general y un ciclo profesionalizante para cada carrera. Un reglamento especifica su aplicación (Art. 20)."
+    },
+    {
+      "titulo": "Artículos 22-24: Organismos complementarios y planificación universitaria",
+      "palabras_clave": ["planificacion", "oficina de planificacion universitaria", "plan", "seguimiento", "evaluacion institucional", "organismos complementarios"],
+      "contenido": "La Universidad cuenta con organismos que complementan la labor de las Facultades, Recintos, Centros y Subcentros, adscritos a la Rectoría y las Vicerrectorías según sus funciones (Art. 22). El desarrollo institucional se guía por un proceso de planificación en docencia, investigación, extensión y administración (Art. 23). La Oficina de Planificación Universitaria coordina el sistema de planificación, vela por su actualización y evaluación, mantiene el sistema de seguimiento y control institucional y emite opinión previa sobre cambios en la estructura orgánica y curricular (Art. 24)."
+    },
+    {
+      "titulo": "Artículos 25-26: Integración del Claustro Mayor",
+      "palabras_clave": ["claustro", "claustro mayor", "integracion del claustro mayor", "como esta integrado el claustro mayor", "miembros del claustro", "composicion", "delegados estudiantiles", "autoridad maxima"],
+      "contenido": "El Claustro Mayor es la autoridad máxima de la UASD (Art. 26). Lo integran el personal académico en servicio activo desde la categoría de Adscrito, los profesores meritísimos (activos o jubilados), los delegados estudiantiles (33.33% del total de miembros) y los representantes del personal administrativo (2% del total). Los representantes estudiantiles deben no ser repitientes, haber aprobado el 30% de los créditos de su carrera y tener un índice acumulado de 80 puntos o más. Cuando sesiona para elegir a las máximas autoridades, lo componen el personal académico activo desde Adscrito, los meritísimos, los profesores ayudantes con más de dos años de servicio activo (proporción del 2% del total de profesores), los delegados estudiantiles (5% del total de profesores) y los representantes administrativos (1% del total de profesores). Esta misma composición rige para elegir autoridades de otros organismos, salvo la participación administrativa, que solo aplica al Claustro Mayor."
+    },
+    {
+      "titulo": "Artículo 27: Quórum y votación del Claustro Mayor",
+      "palabras_clave": ["quorum", "quorum claustro mayor", "mayoria absoluta", "segunda vuelta", "segunda convocatoria", "votacion", "validez de las elecciones"],
+      "contenido": "El Claustro Mayor sesiona válidamente en primera convocatoria con al menos el 60% de sus miembros inscritos; si el quórum no se completa en la hora siguiente, en segunda convocatoria basta más de la mitad de los inscritos. Sus decisiones requieren más de la mitad de los votos depositados, salvo que el Estatuto exija otra proporción (Art. 27). Para que las elecciones de Rector y Vicerrectores sean válidas debe votar al menos el 60% de los inscritos y gana quien obtenga la mayoría absoluta (más de la mitad de los votos depositados). Si ningún candidato la alcanza, los dos más votados pasan a una segunda vuelta y gana quien obtenga más votos (mayoría simple)."
+    },
+    {
+      "titulo": "Artículo 28: Atribuciones del Claustro Mayor",
+      "palabras_clave": ["claustro mayor", "atribuciones del claustro mayor", "funciones del claustro mayor", "que es el claustro mayor", "revocar", "revocacion", "elegir rector", "modificar el estatuto", "filosofia principios y fines", "convocatoria claustro"],
+      "contenido": "Son atribuciones del Claustro Mayor (Art. 28): (a) elegir al Rector y a los Vicerrectores mediante votación en urnas colocadas en las Facultades, Recintos, Centros y Subcentros, de 8:00 a.m. a 8:00 p.m., según un reglamento aprobado por el Consejo Universitario; (b) revocar al Rector o a los Vicerrectores, previo expediente formalizado por el Consejo Universitario, con el voto de al menos 2/3 de sus miembros inscritos (si la acusación es contra el Rector, preside el Vicerrector más antiguo en el servicio académico); (c) pronunciarse sobre situaciones extraordinarias que afecten el normal desenvolvimiento de la Universidad; (d) decidir sobre la modificación del Estatuto en lo concerniente a la Filosofía, Principios y Fines de la Universidad, con el voto favorable de 2/3 de sus miembros inscritos; (e) crear y suprimir Vicerrectorías y Facultades, previa recomendación del Claustro Menor o del Consejo Universitario; y (f) decidir los asuntos no atribuidos expresamente a otra autoridad. Puede ser convocado por el Claustro Menor, el Consejo Universitario, el Rector o al menos el 20% de sus miembros, con agenda detallada; el Rector debe informar al Consejo Universitario en 72 horas y fijar la fecha en un plazo máximo de 30 días."
+    },
+    {
+      "titulo": "Artículos 29-30: Integración y quórum del Claustro Menor",
+      "palabras_clave": ["claustro menor", "integracion del claustro menor", "como esta integrado el claustro menor", "miembros del claustro menor", "quorum claustro menor", "composicion claustro menor"],
+      "contenido": "El Claustro Menor está integrado por el Consejo Universitario, profesores elegidos por sufragio universal (66.67% del organismo, distribuidos en proporción al universo profesoral de cada Facultad), representantes estudiantiles (33.33%) y representantes del personal administrativo (2%). Su tamaño equivale al 15% del Claustro Mayor, con no menos de 300 ni más de 500 miembros (Art. 29). Sesiona válidamente con al menos el 60% de sus inscritos en primera convocatoria (o más de la mitad en segunda); se reúne ordinariamente al inicio de cada semestre académico y extraordinariamente cuando lo convoque el Rector, el Consejo Universitario o al menos el 20% de sus miembros. Sus decisiones pueden apelarse ante el Claustro Mayor a solicitud del 20% de sus integrantes (Art. 30)."
+    },
+    {
+      "titulo": "Artículo 31: Atribuciones del Claustro Menor",
+      "palabras_clave": ["claustro menor", "atribuciones del claustro menor", "funciones del claustro menor", "reforma del estatuto", "reformar el estatuto", "memoria anual", "doctor honoris causa", "plan estrategico", "honoris causa"],
+      "contenido": "Son atribuciones del Claustro Menor (Art. 31): decidir reformas al Estatuto Orgánico con el voto favorable de 2/3 de sus miembros inscritos (salvo lo reservado al Claustro Mayor); proponer al Claustro Mayor la creación o supresión de Vicerrectorías y Facultades; conocer la memoria anual del Rector; otorgar el título de Doctor Honoris Causa; instruir al Consejo Universitario para ejecutar sus acuerdos; acusar ante el Claustro Mayor, con 2/3 de los votos, al Rector o a los Vicerrectores por faltas graves o mala conducta notoria; aprobar el Plan Estratégico de Desarrollo y las políticas del período de gobierno; y crear y suprimir Recintos, Centros y Subcentros a propuesta del Consejo Universitario."
+    },
+    {
+      "titulo": "Artículos 32-33: Integración y reuniones del Consejo Universitario",
+      "palabras_clave": ["consejo universitario", "integracion del consejo universitario", "quienes integran el consejo universitario", "integrantes", "miembros", "composicion", "reuniones", "cada cuanto se reune", "secretario general"],
+      "contenido": "El Consejo Universitario lo componen, con voz y voto: el Rector (quien lo preside), los Vicerrectores, los Decanos, un representante de los Recintos Universitarios, un representante de los Centros Universitarios, los delegados estudiantiles, dos representantes del gremio profesoral y un representante del gremio de trabajadores de apoyo a las labores académicas. La representación estudiantil es el 33.33% de la totalidad de sus miembros. El Secretario General de la Universidad es el secretario del Consejo, con voz pero sin voto (Art. 32). Se reúne ordinariamente dos veces al mes, convocado por el Rector, y extraordinariamente cuando lo convoque el Rector, un Vicerrector o dos de sus miembros. Delibera válidamente con las dos terceras partes de sus miembros y adopta acuerdos por mayoría absoluta de los presentes; en caso de empate decide el voto de quien preside (Art. 33)."
+    },
+    {
+      "titulo": "Artículo 34: Atribuciones del Consejo Universitario",
+      "palabras_clave": ["consejo universitario", "atribuciones del consejo universitario", "funciones del consejo universitario", "reglamentos", "presupuesto", "planes de estudio", "equivalencias", "regimen disciplinario", "tarifas", "nombrar profesores", "profesor meritisimo", "sueldos"],
+      "contenido": "Entre las atribuciones del Consejo Universitario (Art. 34) están: aprobar y coordinar los planes de estudio; reglamentar las actividades administrativas y fiscalizar ingresos y gastos; reglamentar matrículas, inscripciones, exámenes, títulos y actos académicos; aprobar colaciones y equivalencias de estudios; reglamentar el régimen disciplinario de profesores, empleados y estudiantes (si el máximo organismo estudiantil impugna una sanción a estudiantes, decide el Claustro Menor); acusar ante el Claustro Mayor al Rector o a los Vicerrectores; fijar las tarifas de los derechos estudiantiles; nombrar profesores y nombrar como meritísimos a profesores titulares con al menos diez años de docencia; aprobar nuevas Escuelas e Institutos; fijar las escalas de sueldos y beneficios; contratar profesores extranjeros por hasta un año; aprobar el presupuesto general y autorizar gastos extraordinarios; autorizar al Rector a demandar en justicia; resolver conflictos de competencia entre organismos; sancionar la elección de Directores de Escuelas e Institutos; nombrar por cuatro años a los directores de los organismos del Art. 22; crear y suprimir cargos; y nombrar edificios e instalaciones."
+    },
+    {
+      "titulo": "Artículos 27-28, 128-130: Cómo se elige al Rector y a los Vicerrectores",
+      "palabras_clave": ["elige", "elegir", "eleccion", "elecciones", "como se elige al rector", "votacion", "rector", "vicerrectores", "tercer miercoles de junio", "boleta unica", "urnas", "periodo electoral", "derecho a elegir y ser elegido"],
+      "contenido": "El Rector y los Vicerrectores son elegidos por el Claustro Mayor, mediante votación en urnas colocadas en las Facultades, Recintos, Centros y Subcentros, de 8:00 a.m. a 8:00 p.m., regida por un reglamento aprobado por el Consejo Universitario (Art. 28). Las elecciones de Rector, Vicerrectores, Decanos, Vicedecanos, Directores de Escuelas, Directores de Centros y máximos ejecutivos de Recintos se efectúan de forma simultánea el tercer miércoles del mes de junio, cada cuatro años, con boletas únicas para Rector y Vicerrectores (Art. 130). Para que sean válidas debe votar al menos el 60% de los miembros inscritos del Claustro Mayor; gana quien obtenga más de la mitad de los votos depositados y, si nadie la alcanza, los dos más votados van a segunda vuelta, donde gana quien tenga más votos (Art. 27). En estas elecciones el Claustro se compone según el Art. 26, párrafo II. Las elecciones periódicas son una expresión fundamental de la autonomía y del carácter democrático de la Universidad (Art. 128), y ninguna autoridad administrativa puede impedir u obstaculizar el derecho de elegir y ser elegido (Art. 129)."
+    },
+    {
+      "titulo": "Artículos 35 y 39: Requisitos para ser Rector o Vicerrector",
+      "palabras_clave": ["requisitos", "requisitos rector", "requisitos para ser rector", "requisitos vicerrector", "ser rector", "ser vicerrector", "rector", "rectoria", "vicerrector", "vicerrectores", "juramento", "maestria", "doctorado", "diez anos de carrera academica"],
+      "contenido": "Para ser Rector se requiere (Art. 35): ser dominicano, mayor de edad y estar en pleno ejercicio de los derechos civiles y políticos; ser académico en servicio activo con no menos de diez años de carrera académica (que se inicia con la categoría de Adscrito); tener grado de maestro o doctor (PhD); y haber desempeñado alguna función académica de dirección en la UASD. El Rector presta juramento ante el Rector saliente o quien lo sustituya válidamente. Los cuatro Vicerrectores deben reunir las mismas condiciones requeridas para ser Rector y cumplen el mismo período (Art. 39)."
+    },
+    {
+      "titulo": "Artículos 36-37: Período, reelección y vacante del Rector",
+      "palabras_clave": ["periodo", "mandato", "duracion", "cuanto dura", "cuatro anos", "reeleccion", "reelegir", "reelegirse", "vacante", "renuncia", "interino", "sustitucion del rector", "rector"],
+      "contenido": "El Rector es el máximo ejecutivo de la Universidad y permanece cuatro (4) años en sus funciones; este período rige para todos los funcionarios electos (Art. 36). Ningún funcionario electo puede presentarse a la reelección en el período siguiente a su mandato para la misma investidura (aplicable a los electos desde febrero de 2014). Si hay renuncia, destitución, jubilación, muerte o impedimento definitivo del Rector, se convoca nueva elección dentro de los treinta días de producida la vacante, por el resto del período; mientras tanto ejerce interinamente un Vicerrector que obtenga el voto favorable de las dos terceras partes del Consejo Universitario (Art. 37)."
+    },
+    {
+      "titulo": "Artículo 38: Atribuciones del Rector",
+      "palabras_clave": ["atribuciones del rector", "funciones del rector", "que hace el rector", "rector", "rectoria", "representante legal", "maximo ejecutivo", "memoria anual"],
+      "contenido": "Son atribuciones del Rector (Art. 38): velar por el cumplimiento del Estatuto, los reglamentos y las resoluciones de los Claustros y el Consejo Universitario; presidir las sesiones del Claustro Mayor, el Claustro Menor y el Consejo Universitario; representar a la Universidad y actuar por ella en acciones judiciales (para demandar necesita autorización del Consejo Universitario); proponer al Claustro Menor el título de Doctor Honoris Causa; delegar funciones y supervisar la labor universitaria; autorizar, junto con el Tesorero, las transacciones financieras; disponer los gastos ordinarios y los extraordinarios aprobados; resolver los asuntos administrativos; nombrar a los encargados de cargos de libre nombramiento; firmar diplomas, certificados y títulos; mantener informado al Consejo Universitario; rendir anualmente al Claustro Menor una Memoria de la labor de la Universidad; suspender a funcionarios o empleados administrativos por faltas graves (sometiendo el caso en 15 días); y llamar en auxilio la fuerza pública si peligra la seguridad de los universitarios o los bienes de la Institución."
+    },
+    {
+      "titulo": "Artículos 39-41: Vicerrectores, y funciones del Docente y de Investigación y Posgrado",
+      "palabras_clave": ["vicerrector", "vicerrectores", "funciones de los vicerrectores", "cuantos vicerrectores", "vicerrector docente", "vicerrectoria docente", "vicerrector de investigacion y posgrado", "investigacion", "posgrado", "docencia", "propiedad intelectual", "fondo concursable"],
+      "contenido": "La Universidad cuenta con cuatro Vicerrectores, elegidos por el Claustro Mayor: Docente, de Investigación y Posgrado, de Extensión y Administrativo; asumen las funciones del Estatuto y las que el Rector les asigne (Art. 39). El Vicerrector Docente diseña las políticas de docencia presencial, semipresencial, virtual y a distancia y las presenta al Consejo Universitario; supervisa los programas de grado; vela por la actualización del personal docente y por el cumplimiento de la Carrera Académica; dirige los asuntos de la docencia de grado; preside la Comisión de Asuntos Docentes del Consejo Universitario; y articula la docencia con la investigación y la extensión (Art. 40). El Vicerrector de Investigación y Posgrado diseña las políticas de investigación y posgrado; preside el Consejo General de Investigaciones Científicas, el Consejo General de Posgrado y la Comisión de Investigación y Posgrado del Consejo Universitario; mantiene las líneas y programas de investigación y de cuarto nivel; administra el Fondo General Concursable para la Investigación; y gestiona el registro de propiedad intelectual (Art. 41). Todos presentan informes semestrales."
+    },
+    {
+      "titulo": "Artículos 42-43: Funciones del Vicerrector de Extensión y del Administrativo",
+      "palabras_clave": ["vicerrector", "vicerrectores", "funciones de los vicerrectores", "vicerrector de extension", "vicerrector administrativo", "vicerrectoria administrativa", "extension", "servicio comunitario", "presupuesto anual", "carrera administrativa"],
+      "contenido": "El Vicerrector de Extensión diseña los planes, programas y políticas de extensión y los presenta al Consejo Universitario; coordina las actividades de extensión y servicio comunitario; preside el Consejo de Extensión y la Comisión de Extensión del Consejo Universitario; y articula la extensión con la docencia y la investigación (Art. 42). El Vicerrector Administrativo presenta los planes para elevar la capacidad del personal administrativo; supervisa los planes de seguridad social del personal docente y administrativo y las actividades administrativas; preside la Comisión de Asuntos Administrativos del Consejo Universitario; es el supervisor inmediato de los funcionarios administrativos; vela por el cumplimiento de la Carrera Administrativa; coordina la elaboración del presupuesto anual y presenta informes de su ejecución; y firma los documentos financieros que se le autoricen o deleguen (Art. 43)."
+    },
+    {
+      "titulo": "Artículos 44-48: Secretario General y Vicesecretario General",
+      "palabras_clave": ["secretario general", "secretaria general", "vicesecretario", "vicesecretario general", "funciones del secretario general", "requisitos secretario general", "actas"],
+      "contenido": "La Universidad tiene un Secretario General y un Vicesecretario General, designados por el Consejo Universitario; el Secretario General permanece en funciones durante el período electivo, salvo faltas que ameriten su destitución (Art. 44). Para ser Secretario General se requiere ser dominicano, estar en pleno ejercicio de sus derechos civiles y políticos, ser profesor de la Universidad, tener al menos maestría, 8 años o más de carrera académica y haber desempeñado algún cargo de dirección en la Universidad (Art. 45). El Vicesecretario General es un servidor administrativo profesional que ascendió por el escalafón de la Carrera Administrativa (Art. 46). Entre los deberes del Secretario General (Art. 48) están preparar los asuntos y expedientes del Claustro Mayor, el Claustro Menor y el Consejo Universitario, asistir a sus sesiones y redactar las actas y acuerdos; tramitar la correspondencia; mantener los archivos; y suscribir con el Rector las actas, acuerdos, títulos y certificados. El Vicesecretario lo sustituye en ausencias temporales."
+    },
+    {
+      "titulo": "Artículos 16 y 49-56: Gobierno de las Facultades (Asamblea y Consejo Directivo)",
+      "palabras_clave": ["gobierno de las facultades", "facultad", "facultades", "asamblea de facultad", "consejo directivo de facultad", "consejo directivo", "organizado el gobierno de las facultades", "quorum", "decano", "vicedecano", "atribuciones de la asamblea"],
+      "contenido": "Cada Facultad se gobierna por la Asamblea de Facultad, el Consejo Directivo de Facultad y el Decano (con su Vicedecano). La Asamblea (Art. 49-50) la constituyen el Decano (quien la preside), los profesores activos de la Carrera Académica, los profesores meritísimos y los delegados estudiantiles (33.33% del total); sesiona con quórum del 60% de los inscritos. Elige al Decano y al Vicedecano, aprueba su Reglamento y los planes de estudio que somete al Consejo Universitario, atiende quejas y sugerencias de los estudiantes y resuelve los asuntos de la Facultad no atribuidos a otros organismos (Art. 51); si sus atribuciones chocan con las del Consejo Directivo o el Decano, prevalece la Asamblea (Art. 52). El Consejo Directivo (Art. 53-56) lo forman el Decano (preside), el Vicedecano (secretario), los Directores de Escuelas, Institutos y Posgrado, el Director de Investigación de la Facultad, tres profesores representantes de la Asociación de Profesores, los meritísimos y una representación estudiantil del 33.33%. Elabora el reglamento interno, aprueba el presupuesto anual, elabora planes de estudio y programas, propone títulos y aplica en primera instancia sanciones a profesores y estudiantes (con apelación ante el Consejo Universitario)."
+    },
+    {
+      "titulo": "Artículos 57-60 y 62: Requisitos y elección del Decano y del Vicedecano",
+      "palabras_clave": ["requisitos para ser decano", "requisitos decano", "ser decano", "decano", "decanos", "decana", "vicedecano", "eleccion del decano", "como se elige al decano", "dedicacion exclusiva"],
+      "contenido": "Habrá un Decano y un Vicedecano por Facultad. Para ser Decano se requiere (Art. 57): ser dominicano, mayor de edad y estar en pleno ejercicio de los derechos civiles y políticos; ser profesor en servicio activo; tener al menos maestría o su equivalente; haber sido Coordinador de Cátedra o haber desempeñado una función académica de dirección; y contar con 10 años o más de carrera académica. Es elegido por la Asamblea de la Facultad, convocada solo para ese fin, por cuatro años, en elección secreta por mayoría absoluta (con segunda vuelta según el Art. 27) (Art. 58). El Vicedecano es secretario del Decanato, cumple la misma jornada, lo sustituye en ausencias temporales y se elige con los mismos requisitos, período y forma, en la misma Asamblea (Art. 59-60). El Decano se dedica de manera exclusiva al servicio de la Facultad (Art. 62)."
+    },
+    {
+      "titulo": "Artículo 61: Atribuciones del Decano",
+      "palabras_clave": ["atribuciones del decano", "funciones del decano", "que hace el decano", "decano", "decanos", "jurados examinadores", "representar a la facultad"],
+      "contenido": "Son atribuciones del Decano (Art. 61): representar a la Facultad; asistir a las sesiones del Consejo Universitario; informar semestralmente al Consejo Universitario sobre las labores de la Facultad; cumplir y hacer cumplir las disposiciones de los Claustros, el Consejo Universitario, la Asamblea y el Consejo Directivo; nombrar los Jurados Examinadores siguiendo las recomendaciones de los Directores de Escuelas e Institutos; supervisar las actividades docentes y administrativas; informar mensualmente al Consejo Universitario sobre las inasistencias de profesores; presidir las sesiones de la Asamblea y del Consejo Directivo y, de oficio, cualquier organismo de la Facultad; comunicar las decisiones de esos organismos al Consejo Universitario; informar sobre solicitudes de colaciones, equivalencias y reválidas; y cumplir los demás deberes que asignen el Consejo o el Rector."
+    },
+    {
+      "titulo": "Artículo 63: Requisitos y elección del Director de Escuela",
+      "palabras_clave": ["director de escuela", "directores de escuela", "directora de escuela", "requisitos director de escuela", "eleccion del director de escuela", "como se elige al director", "escuela", "escuelas", "asamblea de la escuela"],
+      "contenido": "Habrá un Director por cada Escuela. Para serlo se requiere (Art. 63): ser dominicano, mayor de edad y estar en pleno ejercicio de los derechos civiles y políticos; ser profesor en servicio activo; haber desempeñado en la Facultad, por el período que indiquen los reglamentos, alguna de estas funciones: Coordinador de Cátedra, Director de OPLASE, Encargado de Posgrado, Director de Investigación o Director de algún Instituto (por elección o concurso); tener al menos maestría o su equivalente; y contar con un mínimo de 7 años en la Carrera Académica. Los Directores son elegidos exclusivamente por la asamblea de la Escuela (con la composición del Art. 26, párrafo III) y trabajan bajo régimen de dedicación exclusiva. Su elección la sanciona el Consejo Universitario (Art. 34, u)."
+    },
+    {
+      "titulo": "Artículos 64-70 y 85: Personal académico, Carrera Académica y categorías de profesores",
+      "palabras_clave": ["categorias de profesores", "categorias", "profesor", "profesores", "docente", "docentes", "personal academico", "carrera academica", "adscrito", "adjunto", "titular", "monitor", "ayudante", "auxiliar", "interino", "especial", "invitado", "contratacion", "tiempo completo"],
+      "contenido": "La enseñanza, la investigación y la orientación de los estudiantes están a cargo del personal académico (Art. 64), cuyo ingreso, permanencia, desarrollo y salida se rigen por el Sistema de Carrera Académica (Art. 65). El personal auxiliar de carrera se clasifica en Monitor, Profesor Ayudante, Auxiliar de Investigación y Auxiliar de Extensión; la carrera docente se inicia con el monitor y para Profesor Ayudante se ingresa por concurso de oposición (Art. 68). Las categorías de la Carrera Académica son tres: Profesor Adscrito, Profesor Adjunto y Profesor Titular (Art. 69). La carrera se inicia como Adscrito, por concurso de oposición interno o externo, y los Adscritos se evalúan una vez al año (Art. 70). Además de los profesores de carrera puede haber Profesores Interinos, Especiales e Invitados (Art. 85). La contratación puede ser exclusiva, a tiempo completo, a medio tiempo o parcial/por horas (Art. 81)."
+    },
+    {
+      "titulo": "Artículos 71-76 y 83: Ascenso a Profesor Adjunto y Titular",
+      "palabras_clave": ["ascenso", "ascender", "promocion", "promociones", "como se asciende", "profesor adjunto", "profesor titular", "adjunto", "titular", "evaluacion del desempeno", "evaluacion"],
+      "contenido": "El Profesor Adscrito con al menos cinco años en esa categoría puede alcanzar la de Adjunto por concurso de oposición o por una evaluación de méritos hecha por el Consejo Directivo de la Facultad, con decisión final del Consejo Universitario (Art. 71). El Adjunto es evaluado cada dos años (Art. 72). La categoría de Titular, la más alta en la enseñanza de su disciplina (Art. 73), se alcanza siendo Adjunto con no menos de diez años en esa categoría, cuando el Consejo Directivo, por expediente o concurso, determine que sus méritos (antigüedad, aportes a la docencia, formación académica, investigaciones, compromiso institucional y conducta ética) lo ameritan; el Consejo Universitario sanciona por voto mayoritario (Art. 74). El Titular debe probar cada dos años ante el Consejo Directivo que sus programas y prácticas avanzan con la ciencia (Art. 76). Las promociones se ejecutan al cumplirse los requisitos de tiempo en servicio activo y con resultados favorables en la Evaluación Anual del Desempeño (Art. 83)."
+    },
+    {
+      "titulo": "Artículos 80, 85-89: Profesores Meritísimo, Interino, Especial, Invitado, Jubilado y Honorario",
+      "palabras_clave": ["profesor meritisimo", "meritisimo", "profesor interino", "interino", "profesor especial", "profesor invitado", "invitado", "profesor jubilado", "jubilado", "profesor honorario", "honorario", "extranjero"],
+      "contenido": "El Profesor Meritísimo es un Profesor Titular que, además de sobresalir en docencia, investigación y creación profesional, realiza una obra ejemplar en beneficio del progreso universitario y la cultura nacional; lo nombra el Consejo Universitario entre titulares con al menos diez años de docencia (Art. 80 y 34-i). El Profesor Interino ingresa por concurso de oposición pero cumple un período de prueba no inferior a dos años antes de poder pasar a la Carrera Académica (Art. 86). El Profesor Especial es un profesor o investigador extranjero contratado por hasta un año (renovable solo en casos específicos), que no puede ocupar puestos electivos (Art. 87). El Profesor Invitado, nacional o extranjero, se contrata para conferencias, cursillos o cursos y no participa en los organismos de gobierno (Art. 88). Los Jubilados son profesores de carrera retirados con pensión vitalicia y los Honorarios son personalidades a quienes se otorga el título por sus méritos (Art. 89)."
+    },
+    {
+      "titulo": "Artículos 91-92: Concursos de oposición para profesores",
+      "palabras_clave": ["concurso de oposicion", "concursos de oposicion", "concurso", "concursos", "ingreso docente", "jurado", "maestria", "oposicion", "convocatoria", "asignaturas vacantes"],
+      "contenido": "Todas las asignaturas vacantes y las de nueva creación se cubren mediante concurso de oposición (Art. 91). Para participar en cualquier categoría docente no auxiliar se exige título mínimo de maestría o equivalente en el área o en un área afín (Art. 91-a y 92). Los concursantes someten sus títulos, obras y demás evidencias de idoneidad, y se someten a pruebas de exposición escrita y oral y a una demostración práctica de docencia ante un grupo, con un tema sorteado dos horas antes. La convocatoria se publica en un diario de circulación nacional dos meses antes y las pruebas orales son públicas. El jurado, formado por especialistas, decide de manera categórica en una sesión ininterrumpida; quien no sea aprobado no puede aspirar a esa asignatura sino dos años después. Los concursos se rigen por un reglamento único; las solicitudes se depositan en la Oficina de Personal Académico (Art. 92)."
+    },
+    {
+      "titulo": "Artículos 90 y 93-96: Obligaciones de los profesores, pérdida de docencia y permisos",
+      "palabras_clave": ["obligaciones de los profesores", "deberes de los profesores", "perdida de docencia", "pierden su docencia", "ausencias", "calificaciones", "permisos", "licencias", "sanciones profesores", "creditos", "horas de docencia"],
+      "contenido": "Salvo Invitados, Jubilados y Honorarios, los profesores deben rendir servicio docente durante las horas de su asignatura y un tiempo equivalente a la mitad de esas horas para atención a alumnos, consultas, seminarios, corrección de pruebas y otras actividades que asigne el Consejo Directivo; no se puede encomendar a un profesor enseñanza oral por más de quince créditos semanales (Art. 90). Los profesores activos pierden su docencia si incurren en más de un 10% de ausencias en una asignatura (Art. 93) y pierden su derecho en la asignatura si no entregan las calificaciones en los primeros 30 días tras finalizar el semestre; quien no entregó las del semestre anterior no puede iniciar nuevas labores docentes (Art. 94). Los permisos se rigen así: para otro cargo universitario, mientras dure; para cargos en los poderes del Estado o instituciones autónomas, hasta cinco años; para estudios de posgrado becados o avalados por la Universidad, mientras duren; y por otros motivos, hasta dos años (Art. 95). La ausencia injustificada a sesiones de los Claustros, Asambleas, Consejos Directivos o actos solemnes se sanciona con el descuento del 5% del sueldo mensual por cada ausencia (Art. 96)."
+    },
+    {
+      "titulo": "Artículos 97-99: Admisión, inscripción y matrícula de los estudiantes",
+      "palabras_clave": ["inscribirse", "inscripcion", "inscribirse como estudiante", "requisitos para inscribirse", "admision", "ingreso", "bachiller", "matricula", "matricula ordinaria", "matricula por asignatura", "convalidacion", "titulos extranjeros"],
+      "contenido": "Para inscribirse en la Universidad se requiere el título de bachiller u otro equivalente, expedido o convalidado por el Consejo Nacional de Educación, y cumplir los demás requisitos de los reglamentos universitarios (Art. 97). Para ciertas escuelas el Consejo Universitario puede fijar normas de admisión diferentes, previo informe del Consejo Directivo de la Facultad. Quien tenga títulos extranjeros necesita la convalidación del Consejo Nacional de Educación, y la Universidad se reserva el derecho de aceptarla o no. Para inscribirse en las escuelas hay que cumplir los requisitos de ingreso del Consejo Universitario (Art. 98). La matrícula es ordinaria (para quienes siguen los planes generales vigentes de cada Facultad) o por asignaturas (para quienes siguen una carrera o cursos interdisciplinarios o no quieren la ordinaria) (Art. 99)."
+    },
+    {
+      "titulo": "Artículos 100-101: Derechos y deberes de los estudiantes",
+      "palabras_clave": ["derechos de los estudiantes", "deberes de los estudiantes", "derechos y deberes", "estudiante", "estudiantes", "alumno", "alumnos", "derecho de asociacion", "integridad fisica y moral", "proselitismo"],
+      "contenido": "Además de los derechos consagrados en la Constitución, los estudiantes tienen derecho a: asociación; elegir y ser elegidos; integridad física y moral; estar representados en los organismos de gobierno de la Universidad; presentar acusaciones y defensas ante los organismos de cogobierno; y los demás que establezcan los reglamentos (Art. 100). Son deberes de los estudiantes (Art. 101): asistir puntualmente a clases, prácticas, pruebas y actividades obligatorias; acatar las leyes, estatutos, reglamentos y disposiciones de las autoridades universitarias; observar una conducta digna dentro y fuera de la Universidad; cooperar con las actividades culturales, sociales, deportivas y otras que organice o apoye la Universidad; contribuir a la conservación de edificios, mobiliario, equipos y demás pertenencias y de su patrimonio espiritual; votar en las elecciones de delegados estudiantiles y del máximo organismo estudiantil; abstenerse de hacer propaganda o proselitismo partidista dentro del recinto universitario; y los demás deberes del Código de Ética y los reglamentos."
+    },
+    {
+      "titulo": "Artículos 102-103: Sanciones a los estudiantes",
+      "palabras_clave": ["sanciones", "sanciones a los estudiantes", "sanciones estudiantiles", "disciplina", "expulsion", "suspension", "amonestacion", "reenvio de examen", "perdida de derecho a examen", "apelacion"],
+      "contenido": "El incumplimiento de los deberes estudiantiles se sanciona con (Art. 102): amonestación privada; reenvío de examen; pérdida de derecho a examen; suspensión temporal de la inscripción; y expulsión de la Universidad. Las sanciones las imponen en primera instancia los Consejos Directivos de Facultad y, en apelación, el Consejo Universitario, conforme a los reglamentos vigentes (Art. 103; Art. 56-n)."
+    },
+    {
+      "titulo": "Artículos 104-108: Representación estudiantil",
+      "palabras_clave": ["representacion estudiantil", "representantes estudiantiles", "delegados estudiantiles", "cogobierno estudiantil", "cogobierno", "33.33", "voz y voto", "indice academico", "creditos aprobados", "repitiente", "federacion de estudiantes"],
+      "contenido": "Los estudiantes, mediante representantes elegidos cada dos años, tienen voz y voto en el Claustro Mayor, el Claustro Menor, el Consejo Universitario, las Asambleas y Consejos Directivos de Facultad y cualquier otro organismo de cogobierno (Art. 104). La representación estudiantil equivale al 33.33% del total de miembros de esos organismos; cuando se convocan para elegir autoridades, equivale al 5% del total de los profesores (Art. 105). Los representantes deben estar oficialmente inscritos, no ser alumnos repitientes, tener aprobado al menos el 30% de los créditos de su carrera y un índice académico acumulado de 80 puntos o más (Art. 106). La elección se hace cada dos años, dentro de los tres meses posteriores al inicio del semestre en que termina el mandato; el representante concluye su período al graduarse o al recibir remuneración por un cargo administrativo en la Universidad (salvo monitores y becarios), y lo reemplaza la agrupación que lo postuló en un plazo máximo de tres meses (Art. 107)."
+    },
+    {
+      "titulo": "Artículos 109-110: Personal administrativo y Carrera Administrativa",
+      "palabras_clave": ["carrera administrativa", "personal administrativo", "servidores administrativos", "empleados", "escalafon", "estabilidad", "promocion gradual", "vicesecretario general"],
+      "contenido": "La Universidad tiene los servidores administrativos que requiera la buena marcha de sus actividades, seleccionados conforme a un reglamento que busca personal eficiente y honesto (Art. 109). El Reglamento de la Carrera Administrativa garantiza al servidor estabilidad y promoción gradual dentro de un escalafón que toma en cuenta la capacidad, la buena conducta y los años de servicio; la Carrera Administrativa culmina en el cargo de Vicesecretario General (Art. 110)."
+    },
+    {
+      "titulo": "Artículos 111-115: Bienes, ingresos y patrimonio de la Universidad",
+      "palabras_clave": ["ingresos", "fuentes de ingreso", "bienes", "patrimonio", "presupuesto", "5%", "financiamiento", "empresas universitarias", "enajenar", "plan maestro", "fondo patrimonial", "dinero"],
+      "contenido": "Son propiedad de la Universidad todos los bienes que integren su patrimonio actual o futuro (Art. 111). Sus fuentes de ingreso son (Art. 112): el 5% del presupuesto público aprobado en las Leyes 5778 y 139-01 y cualquier otro fondo del Estado, particulares u organismos nacionales y extranjeros; derechos de autor y patentes; aportes de estudiantes y egresados por servicios y derechos académicos; frutos de sus bienes; utilidades de sus empresas; venta de bienes y servicios; beneficios del Fondo Patrimonial (donaciones y aportaciones); y otros ingresos lícitos. La Universidad puede constituir empresas con administración separada para generar recursos adicionales; su personal se rige por el derecho laboral dominicano (Art. 113). Sus bienes no pueden enajenarse, gravarse ni arrendarse por más de dos años sin autorización previa del Claustro Mayor (Art. 114). Un Plan Maestro aprobado por el Consejo Universitario regula el uso urbano y de edificaciones de la Ciudad Universitaria, Patrimonio Monumental de Arquitectura Moderna (Art. 115)."
+    },
+    {
+      "titulo": "Artículos 116-117: Fuero universitario",
+      "palabras_clave": ["fuero universitario", "fuero", "inviolabilidad", "inviolable", "allanamiento", "fuerza publica", "autoridades publicas", "policia", "orden dentro de la universidad"],
+      "contenido": "Los recintos y bienes muebles de la Universidad, sea cual sea su título y destino, son inviolables; su vigilancia y el mantenimiento del orden corresponden a las autoridades universitarias. Ninguna autoridad pública puede penetrar en los recintos ni acceder a sus muebles sin autorización del Consejo Universitario o del Rector (Art. 116). La inviolabilidad abarca todas las edificaciones, terrenos y lugares, propios o no, donde se realicen actividades docentes, de investigación, administrativas, culturales o recreativas, así como las residencias de profesores, investigadores, estudiantes y empleados destinadas a esos fines; las autoridades no pueden allanarlos salvo que las requiera el Consejo Universitario o el Rector (Art. 117)."
+    },
+    {
+      "titulo": "Artículos 118-127: Signos y símbolos de la Universidad",
+      "palabras_clave": ["simbolos", "simbolos oficiales", "signos", "emblema", "escudo", "colores", "colores oficiales", "bandera", "lema", "himno", "himno universitario", "aula magna", "alma mater", "catedra universitaria", "azul anil", "primada de america", "tipo de letra"],
+      "contenido": "La imagen institucional se compone de signos y símbolos que forman parte del patrimonio cultural de la Universidad (Art. 118). El emblema es un óvalo dividido en tres partes con el águila bicéfala de los Habsburgo, la Cátedra de Santo Tomás de Aquino, un galgo con una tea que incendia el globo terráqueo, una estrella y ramas de laurel y palma (Art. 119). Los colores oficiales son el azul añil (azul reflejo) y el blanco, sin tonalidades (Art. 120). La bandera es un rectángulo con las dimensiones de la Bandera Nacional, con franja superior azul añil e inferior blanca y el emblema al centro (Art. 121). El lema es «Primada de América», seguido de «Fundada el 28 de octubre de 1538» (Art. 122). El tipo de letra institucional es el gótico moderno para el membrete y el románico para el cuerpo de textos administrativos (Art. 123). El Himno Universitario, con letra de Ramón Emilio Jiménez (1939) y música de Ramón Díaz, debe entonarse en las actividades académicas oficiales (Art. 124). También son símbolos la Cátedra Universitaria (Art. 125), el Aula Magna, inspirada en el bohío taíno y construida en 1957 (Art. 126), y la escultura Alma Máter, del escultor Benjamín Saúl (Art. 127)."
     }
   ]
 }
