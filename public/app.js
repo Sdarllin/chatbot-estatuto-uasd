@@ -1,504 +1,300 @@
-const chatBox = document.getElementById("chatMessages");
+const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
-const userInput = document.getElementById("questionInput");
+const questionInput = document.getElementById("questionInput");
 const sendBtn = document.getElementById("sendBtn");
-const clearBtn = document.getElementById("clearHistoryBtn");
-const indexList = document.getElementById("suggestedQuestionsList");
-const indexToggle = document.getElementById("indexToggle");
-const statusBadge = document.getElementById("statusBar");
-const emptyState = document.getElementById("emptyState");
-const starterList = document.getElementById("starterList");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+const suggestedQuestionsList = document.getElementById("suggestedQuestionsList");
+const statusBar = document.getElementById("statusBar");
 
-const STORAGE_KEY = "uasd_estatuto_chatbot_history_v2";
-const MAX_STORED_MESSAGES = 100;
-const MAX_HISTORY_SENT = 10;
-const STARTERS = [
+const STORAGE_KEY = "uasd_estatuto_chatbot_history_v1";
+const WELCOME_MESSAGE =
+  "Hola. Soy el chatbot de consulta del Estatuto Orgánico de la UASD. Escribe una pregunta o selecciona cualquiera de las preguntas sugeridas.";
+
+let chatHistory = [];
+let suggestedQuestions = [
+  "¿Cuál es la misión y naturaleza de la UASD?",
+  "¿Quiénes integran el Consejo Universitario?",
+  "¿Cuáles son las funciones de los Vicerrectores?",
   "¿Cómo se elige al Rector de la UASD?",
-  "¿Cuáles son los derechos y deberes de los estudiantes?",
-  "¿Cómo se asciende a Profesor Adjunto o Titular?",
-  "¿Qué es el fuero universitario?"
+  "¿Qué es el Claustro Mayor y cuáles son sus atribuciones?",
+  "¿Cuáles son los requisitos para ser Rector o Vicerrector?",
+  "¿Cómo está organizado el gobierno de las Facultades?",
+  "¿Cuáles son los derechos y deberes de los estudiantes?"
 ];
 
-let chatHistory = []; // { role, content, timestamp, meta? }
-let isSending = false;
-let offlineMode = false; // true solo si el servidor no existe (hosting estático); un fallo puntual no lo activa
-let offlineCorpus = null;
-let questionGroups = [
+const FALLBACK_SECTIONS = [
   {
-    nombre: "Preguntas frecuentes",
-    preguntas: [
-      "¿Cuál es la misión de la UASD?",
-      "¿Quiénes integran el Consejo Universitario y cada cuánto se reúne?",
-      "¿Cuáles son las funciones de los Vicerrectores?",
-      "¿Cómo se elige al Rector de la UASD?"
-    ]
+    titulo: "Artículo 1-3: Naturaleza, Definición y Misión de la UASD",
+    palabras_clave: ["que es la uasd", "uasd", "universidad", "definicion", "naturaleza", "mision", "autonoma", "primada", "historia"],
+    contenido:
+      "La Universidad Autónoma de Santo Domingo (UASD) es una institución pública y autónoma de educación superior, heredera de la Universidad Santo Tomás de Aquino (fundada el 28 de octubre de 1538, Primada de América), con personalidad jurídica y patrimonio propio. Su misión es contribuir a elevar los niveles culturales y científicos de la sociedad dominicana mediante la docencia, la investigación científica y la extensión universitaria."
+  },
+  {
+    titulo: "Artículo 4-7: Principios y Fines Institucionales",
+    palabras_clave: ["principios", "fines", "objetivos", "valores", "libertad de catedra", "democracia", "autonomia"],
+    contenido:
+      "La UASD se rige por la autonomía académica, administrativa y financiera, el cogobierno democrático, la libertad de cátedra e investigación, la gratuidad/accesibilidad de la enseñanza superior pública y el compromiso con el desarrollo nacional y la justicia social."
+  },
+  {
+    titulo: "Organismos de Gobierno Universitario",
+    palabras_clave: ["gobierno", "organismos", "autoridades", "estructura", "direccion", "cogobierno"],
+    contenido:
+      "El gobierno de la UASD se ejerce a través de organismos colegiados y unipersonales: el Claustro Mayor, el Claustro Menor, el Consejo Universitario, la Rectoría, las Vicerrectorías, las Asambleas de Facultad, los Consejos Directivos de Facultad, los Decanatos, las Escuelas y los Centros Regionales."
+  },
+  {
+    titulo: "Claustro Mayor y Claustro Menor",
+    palabras_clave: ["claustro", "claustro mayor", "claustro menor", "eleccion", "elecciones", "reforma estatuto"],
+    contenido:
+      "El Claustro Mayor es el máximo organismo de autoridad de la Universidad; le corresponde elegir al Rector y a los Vicerrectores, así como aprobar o modificar el Estatuto Orgánico. El Claustro Menor conoce los informes anuales de gestión y asuntos trascendentes de la vida académica y administrativa."
+  },
+  {
+    titulo: "Consejo Universitario: Integración y Atribuciones",
+    palabras_clave: ["consejo universitario", "consejo", "integrantes", "miembros", "reglamentos"],
+    contenido:
+      "El Consejo Universitario es el órgano superior de gobierno y administración ordinaria, integrado por el Rector (quien lo preside), los Vicerrectores, los Decanos de las Facultades, el Secretario General y las representaciones profesoral (33.33%), estudiantil (33.33%) y de los servidores universitarios."
+  },
+  {
+    titulo: "Rectoría, Vicerrectorías y Requisitos",
+    palabras_clave: ["rector", "rectoria", "vicerrector", "vicerrectores", "requisitos rector", "funciones vicerrector"],
+    contenido:
+      "El Rector es la máxima autoridad ejecutiva y representante legal de la Universidad, elegido por el Claustro Mayor por un período de cuatro años. Para ser Rector o Vicerrector se requiere ser dominicano, estar en pleno ejercicio de los derechos civiles y políticos, poseer título universitario de grado o postgrado y ser profesor titular o adscrito con antigüedad estatutaria. Le asisten los Vicerrectores Docente, de Investigación y Postgrado, de Extensión y Administrativa."
+  },
+  {
+    titulo: "Gobierno de las Facultades y Escuelas",
+    palabras_clave: ["facultad", "facultades", "escuela", "escuelas", "decano", "decanos", "director escuela"],
+    contenido:
+      "Las Facultades agrupan áreas afines del conocimiento y están dirigidas por la Asamblea de Facultad, el Consejo Directivo de Facultad y el Decano. Cada Facultad se divide en Escuelas y Cátedras encargadas de administrar las carreras, planes de estudio y asignaturas."
+  },
+  {
+    titulo: "Personal Académico y Carrera Docente",
+    palabras_clave: ["profesor", "profesores", "docente", "docentes", "catedra", "carrera academica", "adscrito", "titular"],
+    contenido:
+      "El personal académico está integrado por los profesores en sus distintas categorías (ayudante, adscrito, titular, meritísimo y honorario), ingresando por concurso de oposición y gozando de libertad de cátedra y estabilidad conforme al Estatuto y el Reglamento de Carrera Docente."
+  },
+  {
+    titulo: "Estudiantes: Derechos, Deberes y Cogobierno",
+    palabras_clave: ["estudiante", "estudiantes", "alumno", "alumnos", "derechos", "deberes", "cogobierno estudiantil", "federacion"],
+    contenido:
+      "Son estudiantes quienes cumplen los requisitos de admisión y formalizan su matrícula. Tienen derecho a recibir docencia de calidad, participar en los organismos de cogobierno (33.33 % en los claustros y consejos), optar por becas y servicios de bienestar estudiantil, y el deber de respetar el Estatuto y preservar el patrimonio universitario."
   }
 ];
 
-/* Escudo oficial: si el usuario coloca public/escudo.svg (o .png), se muestra en el membrete. */
-function loadCrest() {
-  const slot = document.getElementById("crestSlot");
-  if (!slot) return;
-  const tryLoad = (files) => {
-    if (files.length === 0) return;
-    const img = new Image();
-    img.alt = "Escudo de la Universidad Autónoma de Santo Domingo";
-    img.onload = () => {
-      slot.appendChild(img);
-      syncMastheadHeight();
-    };
-    img.onerror = () => tryLoad(files.slice(1));
-    img.src = files[0];
-  };
-  tryLoad(["escudo.svg", "escudo.png"]);
+function formatTime(isoOrDate) {
+  const date = isoOrDate ? new Date(isoOrDate) : new Date();
+  return date.toLocaleTimeString("es-DO", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 }
 
-/* ---------- Utilidades ---------- */
-
-// La altura del membrete cambia con el ancho y al cargar las fuentes; el índice y el scroll dependen de ella.
-function syncMastheadHeight() {
-  const header = document.getElementById("masthead");
-  if (header) document.documentElement.style.setProperty("--masthead-h", header.offsetHeight + "px");
+function normalizeText(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
-window.addEventListener("resize", syncMastheadHeight);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncMastheadHeight);
-syncMastheadHeight();
 
-function saveHistoryToStorage() {
+function saveHistory() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory.slice(-MAX_STORED_MESSAGES)));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
   } catch (_) {}
 }
 
-function loadHistoryFromStorage() {
+function loadHistory() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
+    const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
   } catch (_) {
     return [];
   }
 }
 
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
+function appendMessage(sender, text, timestamp = null, persist = false) {
+  if (!chatMessages) return;
 
-function scrollToEnd() {
-  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
-}
+  const wrapper = document.createElement("div");
+  wrapper.className = `message ${sender === "user" ? "user-message" : "bot-message"}`;
 
-function updateEmptyState() {
-  if (emptyState) emptyState.hidden = chatHistory.length > 0;
-}
+  const meta = document.createElement("div");
+  meta.className = "message-meta";
+  meta.textContent = `${sender === "user" ? "Tú" : "Asistente UASD"} • ${formatTime(timestamp)}`;
 
-/* "Artículos 35 y 39: Requisitos para ser Rector" -> { ref: "Arts. 35 y 39", name: "Requisitos para ser Rector" } */
-function splitTitle(titulo) {
-  const i = titulo.indexOf(": ");
-  const rawRef = i > 0 ? titulo.slice(0, i) : "";
-  const name = i > 0 ? titulo.slice(i + 2) : titulo;
-  const ref = rawRef.replace(/^Artículos\b/, "Arts.").replace(/^Artículo\b/, "Art.");
-  return { ref, name };
-}
+  const body = document.createElement("div");
+  body.className = "message-body";
+  body.textContent = text;
 
-/* Texto con **negritas** a nodos DOM (sin innerHTML). */
-function appendInline(parent, text) {
-  text.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
-    if (!part) return;
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      parent.appendChild(el("strong", "", part.slice(2, -2)));
-    } else {
-      parent.appendChild(document.createTextNode(part));
-    }
-  });
-}
+  wrapper.appendChild(meta);
+  wrapper.appendChild(body);
+  chatMessages.appendChild(wrapper);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
 
-/* Párrafos y viñetas de la respuesta de la IA. */
-function renderRichText(container, text) {
-  text
-    .replace(/\r/g, "")
-    .split(/\n{2,}/)
-    .forEach((chunk) => {
-      const lines = chunk.split("\n").filter((l) => l.trim());
-      if (lines.length === 0) return;
-      const isList = lines.every((l) => /^\s*([*\-•])\s+/.test(l));
-      if (isList) {
-        const ul = el("ul");
-        lines.forEach((l) => {
-          const li = el("li");
-          appendInline(li, l.replace(/^\s*([*\-•])\s+/, ""));
-          ul.appendChild(li);
-        });
-        container.appendChild(ul);
-      } else {
-        const p = el("p");
-        lines.forEach((l, idx) => {
-          if (idx > 0) p.appendChild(document.createElement("br"));
-          appendInline(p, l.trim());
-        });
-        container.appendChild(p);
-      }
+  if (persist) {
+    chatHistory.push({
+      role: sender === "user" ? "user" : "assistant",
+      content: text,
+      timestamp: timestamp || new Date().toISOString()
     });
-}
-
-/* Contenido de un artículo en párrafos: uno por cada cita "(Art. N)." */
-function renderSectionBlock(container, section) {
-  const { ref, name } = splitTitle(section.titulo);
-  const block = el("div", "answer-block");
-  const h3 = el("h3", "", name);
-  if (ref) h3.appendChild(el("span", "ref", ref));
-  block.appendChild(h3);
-  section.contenido
-    .replace(/(\(Arts?\.[^)]*\)\.)\s+/g, "$1\n\n")
-    .split("\n\n")
-    .forEach((para) => {
-      if (para.trim()) block.appendChild(el("p", "", para.trim()));
-    });
-  container.appendChild(block);
-}
-
-function copyText(text, button) {
-  const done = () => {
-    button.textContent = "Copiado";
-    setTimeout(() => (button.textContent = "Copiar respuesta"), 1800);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, () => {});
+    saveHistory();
   }
 }
 
-/* ---------- Render de mensajes ---------- */
+function renderHistory() {
+  if (!chatMessages) return;
+  chatMessages.innerHTML = "";
+  const saved = loadHistory();
 
-function renderUserTurn(text) {
-  chatBox.appendChild(el("h2", "turn-user", text));
-}
-
-function renderBotTurn(entry) {
-  const turn = el("article", "turn-bot");
-  const meta = entry.meta || {};
-
-  if (Array.isArray(meta.sections) && meta.sections.length > 0) {
-    meta.sections.forEach((s) => renderSectionBlock(turn, s));
-  } else if (meta.mode === "none" || meta.mode === "social") {
-    const wrap = el("div", meta.mode === "none" ? "turn-notice" : "");
-    renderRichText(wrap, entry.content);
-    turn.appendChild(wrap);
-  } else {
-    renderRichText(turn, entry.content);
-  }
-
-  const sources = Array.isArray(meta.sources) ? meta.sources : [];
-  const canCopy = meta.mode !== "social";
-  if (sources.length > 0 || canCopy) {
-    const footer = el("div", "turn-footer");
-    if (sources.length > 0) {
-      footer.appendChild(el("span", "", "Fuente en el Estatuto:"));
-      sources.forEach((titulo) => {
-        const { ref } = splitTitle(titulo);
-        const cite = el("span", "cite", ref || titulo);
-        cite.title = titulo;
-        footer.appendChild(cite);
-      });
-    }
-    if (canCopy) {
-      const copy = el("button", "copy-btn", "Copiar respuesta");
-      copy.type = "button";
-      copy.addEventListener("click", () => copyText(entry.content, copy));
-      footer.appendChild(copy);
-    }
-    turn.appendChild(footer);
-  }
-  chatBox.appendChild(turn);
-}
-
-function renderEntry(entry) {
-  if (entry.role === "user") renderUserTurn(entry.content);
-  else renderBotTurn(entry);
-}
-
-function pushEntry(entry) {
-  chatHistory.push(entry);
-  saveHistoryToStorage();
-  renderEntry(entry);
-  updateEmptyState();
-  scrollToEnd();
-}
-
-function showThinking() {
-  const node = el("div", "thinking", "Buscando en el Estatuto");
-  node.setAttribute("role", "status");
-  chatBox.appendChild(node);
-  scrollToEnd();
-  return node;
-}
-
-function restoreConversation() {
-  chatHistory = loadHistoryFromStorage();
-  chatBox.innerHTML = "";
-  chatHistory.forEach(renderEntry);
-  updateEmptyState();
-}
-
-/* ---------- Índice de preguntas ---------- */
-
-function askFromUI(question) {
-  if (isSending || !userInput || !chatForm) return;
-  userInput.value = question;
-  closeIndex();
-  chatForm.requestSubmit();
-}
-
-function renderIndex() {
-  if (!indexList) return;
-  indexList.innerHTML = "";
-  questionGroups.forEach((group, gi) => {
-    const details = el("details", "index-group");
-    if (gi === 0) details.open = true;
-    details.appendChild(el("summary", "", group.nombre));
-    const ul = el("ul");
-    group.preguntas.forEach((q) => {
-      const li = el("li");
-      const btn = el("button", "question-btn", q);
-      btn.type = "button";
-      btn.addEventListener("click", () => askFromUI(q));
-      li.appendChild(btn);
-      ul.appendChild(li);
-    });
-    details.appendChild(ul);
-    indexList.appendChild(details);
-  });
-
-  if (starterList) {
-    starterList.innerHTML = "";
-    const all = questionGroups.flatMap((g) => g.preguntas);
-    const picks = STARTERS.filter((q) => all.includes(q));
-    (picks.length ? picks : all.slice(0, 4)).forEach((q) => {
-      const li = el("li");
-      const btn = el("button", "", q);
-      btn.type = "button";
-      btn.addEventListener("click", () => askFromUI(q));
-      li.appendChild(btn);
-      starterList.appendChild(li);
-    });
-  }
-}
-
-function setIndexOpen(open) {
-  document.body.classList.toggle("index-open", open);
-  if (indexToggle) indexToggle.setAttribute("aria-expanded", String(open));
-}
-function closeIndex() {
-  setIndexOpen(false);
-}
-
-/* ---------- Comunicación con el servidor ---------- */
-
-async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-// Devuelve el JSON si el servidor responde bien; null si el endpoint no existe (hosting estático);
-// lanza error ante fallos de red/timeout/5xx para que NO se active el modo sin servidor por un fallo puntual.
-async function serverRequest(endpoint, options = {}, timeoutMs = 10000) {
-  const res = await fetchWithTimeout(endpoint, options, timeoutMs);
-  const contentType = res.headers.get("content-type") || "";
-  if (!contentType.includes("application/json")) return null;
-  const data = await res.json();
-  if (!res.ok) {
-    const err = new Error(data.error || `Error ${res.status}`);
-    err.status = res.status;
-    throw err;
-  }
-  return data;
-}
-
-async function loadOfflineCorpus() {
-  if (offlineCorpus) return offlineCorpus;
-  const resp = await fetchWithTimeout("./data/estatuto_uasd.json", {}, 8000);
-  if (!resp.ok) throw new Error("No se pudo cargar el Estatuto");
-  offlineCorpus = await resp.json();
-  return offlineCorpus;
-}
-
-async function offlineChat(message, history) {
-  const corpus = await loadOfflineCorpus();
-  const social = Retrieval.detectConversationalIntent(message);
-  if (social) return { reply: social, sectionsMatched: 0, mode: "social" };
-  const matches = Retrieval.recuperarContextoEstatuto(message, history, corpus.secciones || []);
-  if (matches.length === 0) {
-    return { reply: Retrieval.NO_MATCH_MESSAGE, sectionsMatched: 0, mode: "none" };
-  }
-  return {
-    reply: Retrieval.generarRespuestaLocal(matches),
-    sectionsMatched: matches.length,
-    mode: "local",
-    sources: matches.map((s) => s.titulo),
-    sections: matches.map((s) => ({ titulo: s.titulo, contenido: s.contenido }))
-  };
-}
-
-async function askQuestion(message, historyBeforeMessage) {
-  if (!offlineMode) {
-    try {
-      const data = await serverRequest(
-        "/api/chat",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message, history: historyBeforeMessage })
-        },
-        35000 // la IA puede tardar; no cortar a los pocos segundos
+  if (saved.length > 0) {
+    chatHistory = [...saved];
+    saved.forEach((item) => {
+      appendMessage(
+        item.role === "user" ? "user" : "bot",
+        item.content,
+        item.timestamp || null,
+        false
       );
-      if (data) return data;
-      offlineMode = true; // el servidor no tiene API: hosting estático
-    } catch (err) {
-      // Errores del cliente (mensaje inválido, límite de consultas): se muestran tal cual.
-      if (err.status && err.status < 500) throw err;
-      // Fallo puntual del servidor: se responde en local sin desactivar el servidor para la próxima consulta.
-      try {
-        return await offlineChat(message, historyBeforeMessage);
-      } catch (_) {
-        throw err;
-      }
-    }
+    });
+  } else {
+    appendMessage("bot", WELCOME_MESSAGE, new Date().toISOString(), false);
   }
-  return offlineChat(message, historyBeforeMessage);
 }
 
-/* ---------- Inicio ---------- */
+function renderSuggestedQuestions(questions) {
+  if (!suggestedQuestionsList) return;
+  suggestedQuestionsList.innerHTML = "";
+  questions.forEach((q) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "suggested-btn";
+    btn.textContent = q;
+    btn.addEventListener("click", () => {
+      if (!questionInput || !chatForm) return;
+      questionInput.value = q;
+      chatForm.dispatchEvent(new Event("submit"));
+    });
+    suggestedQuestionsList.appendChild(btn);
+  });
+}
 
-function setStatus(text) {
-  if (statusBadge) statusBadge.textContent = text;
+function searchLocally(query) {
+  const normMsg = normalizeText(query);
+  const stopWords = new Set([
+    "cual", "cuales", "como", "quien", "quienes", "que", "es", "son", "los", "las",
+    "del", "de", "la", "el", "en", "y", "o", "para", "con", "una", "uno", "sobre",
+    "estatuto", "organico", "esta", "estan", "por"
+  ]);
+
+  const rawWords = normMsg.split(" ").filter(Boolean);
+  const terms = rawWords.filter((w) => w.length > 2 && !stopWords.has(w));
+  const searchTerms = terms.length > 0 ? terms : rawWords;
+
+  const scored = FALLBACK_SECTIONS
+    .map((sec) => {
+      const normTitle = normalizeText(sec.titulo);
+      const normBody = normalizeText(sec.contenido);
+      const normKeys = normalizeText(sec.palabras_clave.join(" "));
+      let score = 0;
+
+      if (normKeys.includes(normMsg) || normTitle.includes(normMsg)) score += 8;
+      for (const t of searchTerms) {
+        if (normKeys.includes(t)) score += 4;
+        if (normTitle.includes(t)) score += 3;
+        if (normBody.includes(t)) score += 1;
+      }
+      return { ...sec, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  if (scored.length === 0) {
+    return "No encontré coincidencias directas en el Estatuto Orgánico para esa consulta. Intenta con palabras clave como Rector, Vicerrectores, Consejo Universitario, Claustro Mayor, Facultades, Profesores o Estudiantes.";
+  }
+
+  return scored.map((s) => `• ${s.titulo}\n${s.contenido}`).join("\n\n");
 }
 
 async function initApp() {
-  restoreConversation();
-  renderIndex();
-  setStatus("Conectando con el servicio...");
+  renderHistory();
+  renderSuggestedQuestions(suggestedQuestions);
 
   try {
-    const health = await serverRequest("/api/health", {}, 15000); // 15 s: tolera arranques en frío
-    if (!health) throw new Error("sin servidor");
-    const qData = await serverRequest("/api/preguntas", {}, 15000);
-    if (qData && Array.isArray(qData.grupos) && qData.grupos.length > 0) {
-      questionGroups = qData.grupos;
-      renderIndex();
-    }
-    setStatus(health.aiEnabled ? "Respuestas redactadas con IA" : "Respuestas con búsqueda local, sin IA");
-  } catch (_) {
-    try {
-      const corpus = await loadOfflineCorpus();
-      offlineMode = true;
-      if (Array.isArray(corpus.grupos) && corpus.grupos.length > 0) {
-        questionGroups = corpus.grupos;
-        renderIndex();
+    const healthRes = await fetch("/api/health");
+    if (!healthRes.ok) throw new Error("Health check failed");
+    const healthData = await healthRes.json();
+
+    const qRes = await fetch("/api/preguntas");
+    if (qRes.ok) {
+      const qData = await qRes.json();
+      if (Array.isArray(qData.preguntas) && qData.preguntas.length > 0) {
+        suggestedQuestions = qData.preguntas;
+        renderSuggestedQuestions(suggestedQuestions);
       }
-      setStatus("Sin servidor: búsqueda local en el navegador");
-    } catch (_) {
-      setStatus("Sin conexión con el servicio. Recarga la página en unos segundos.");
+    }
+
+    if (statusBar) {
+      statusBar.textContent = healthData.aiEnabled
+        ? "Conectado • Servidor Node.js + IA"
+        : "Conectado • Servidor Node.js";
+    }
+  } catch (_) {
+    if (statusBar) {
+      statusBar.textContent = "Conectado • Modo consulta local";
     }
   }
-}
-
-/* ---------- Envío de mensajes ---------- */
-
-function autosize() {
-  if (!userInput) return;
-  userInput.style.height = "auto";
-  userInput.style.height = Math.min(userInput.scrollHeight, 144) + "px";
-}
-
-if (userInput) {
-  userInput.addEventListener("input", autosize);
-  userInput.addEventListener("keydown", (e) => {
-    // Enter envía; Shift+Enter agrega un salto de línea.
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
-      e.preventDefault();
-      chatForm.requestSubmit();
-    }
-  });
 }
 
 if (chatForm) {
   chatForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!userInput || isSending) return;
-    const message = userInput.value.trim();
+    if (!questionInput) return;
+
+    const message = questionInput.value.trim();
     if (!message) return;
 
-    isSending = true;
+    appendMessage("user", message, new Date().toISOString(), true);
+    questionInput.value = "";
     if (sendBtn) sendBtn.disabled = true;
 
-    // Historial previo SIN el mensaje actual (el servidor lo recibe aparte en "message").
-    const historyBefore = chatHistory
-      .slice(-MAX_HISTORY_SENT)
-      .map(({ role, content }) => ({ role, content }));
-
-    pushEntry({ role: "user", content: message, timestamp: new Date().toISOString() });
-    userInput.value = "";
-    autosize();
-    const thinking = showThinking();
-
     try {
-      const data = await askQuestion(message, historyBefore);
-      const reply = data.reply || data.response || data.message || "Sin respuesta disponible.";
-      thinking.remove();
-      pushEntry({
-        role: "assistant",
-        content: reply,
-        timestamp: new Date().toISOString(),
-        meta: { mode: data.mode, sources: data.sources, sections: data.sections }
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          history: chatHistory.map(({ role, content }) => ({ role, content }))
+        })
       });
-    } catch (err) {
-      thinking.remove();
-      const text =
-        err && err.status && err.status < 500 && err.message
-          ? err.message
-          : "No se pudo procesar la consulta. Inténtalo de nuevo en unos segundos.";
-      pushEntry({
-        role: "assistant",
-        content: text,
-        timestamp: new Date().toISOString(),
-        meta: { mode: "none" }
-      });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = await res.json();
+        const reply = data.reply || data.response || searchLocally(message);
+        appendMessage("bot", reply, new Date().toISOString(), true);
+      } else {
+        appendMessage("bot", searchLocally(message), new Date().toISOString(), true);
+      }
+    } catch (_) {
+      appendMessage("bot", searchLocally(message), new Date().toISOString(), true);
     } finally {
-      isSending = false;
       if (sendBtn) sendBtn.disabled = false;
-      userInput.focus();
+      questionInput.focus();
     }
   });
 }
 
-if (clearBtn) {
-  clearBtn.addEventListener("click", () => {
+if (clearHistoryBtn) {
+  clearHistoryBtn.addEventListener("click", () => {
     chatHistory = [];
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (_) {}
-    chatBox.innerHTML = "";
-    updateEmptyState();
-    closeIndex();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (userInput) userInput.focus();
+    if (chatMessages) chatMessages.innerHTML = "";
+    appendMessage("bot", WELCOME_MESSAGE, new Date().toISOString(), false);
   });
 }
 
-if (indexToggle) {
-  indexToggle.addEventListener("click", () => setIndexOpen(!document.body.classList.contains("index-open")));
-}
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeIndex();
-});
-
-loadCrest();
 initApp();
