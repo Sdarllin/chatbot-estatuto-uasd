@@ -1,10 +1,10 @@
-const chatBox = document.getElementById("chat-box");
-const chatForm = document.getElementById("chat-form");
-const userInput = document.getElementById("user-input");
-const sendBtn = document.getElementById("send-btn");
-const clearBtn = document.getElementById("clear-btn");
-const suggestedList = document.getElementById("suggested-list");
-const statusBadge = document.getElementById("status-badge");
+const chatBox = document.getElementById("chatMessages");
+const chatForm = document.getElementById("chatForm");
+const userInput = document.getElementById("questionInput");
+const sendBtn = document.getElementById("sendBtn");
+const clearBtn = document.getElementById("clearHistoryBtn");
+const suggestedList = document.getElementById("suggestedQuestionsList");
+const statusBadge = document.getElementById("statusBar");
 
 const STORAGE_KEY = "uasd_estatuto_chatbot_history_v1";
 const WELCOME_MESSAGE =
@@ -168,7 +168,7 @@ function extractSectionsFromJson(raw) {
     }));
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 1500) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 2000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -183,7 +183,7 @@ async function initBackendEmulator() {
   try {
     const paths = ["./data/estatuto_uasd.json", "../data/estatuto_uasd.json"];
     for (const p of paths) {
-      const resp = await fetchWithTimeout(p, {}, 1500);
+      const resp = await fetchWithTimeout(p, {}, 2000);
       if (resp.ok) {
         const json = await resp.json();
         if (Array.isArray(json.preguntas_sugeridas) && json.preguntas_sugeridas.length > 0) {
@@ -266,7 +266,7 @@ const localBackendEmulator = {
 async function apiRequest(endpoint, options = {}) {
   if (!useEmulatedBackend) {
     try {
-      const res = await fetchWithTimeout(endpoint, options, 1500);
+      const res = await fetchWithTimeout(endpoint, options, 2500);
       const contentType = res.headers.get("content-type") || "";
       if (res.ok && contentType.includes("application/json")) {
         return await res.json();
@@ -287,15 +287,14 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 async function initApp() {
-  // Renderiza de inmediato para no quedarse en "Conectando con el servicio..."
   restoreOrSeedConversation();
   renderSuggestedQuestions(suggestedQuestions);
   if (statusBadge) {
-    statusBadge.textContent = "En línea • Backend emulado en navegador";
+    statusBadge.textContent = "En línea • Conectando con el servicio...";
   }
 
   try {
-    await apiRequest("/api/health");
+    const health = await apiRequest("/api/health");
     const qData = await apiRequest("/api/preguntas");
     if (Array.isArray(qData.preguntas) && qData.preguntas.length > 0) {
       suggestedQuestions = qData.preguntas;
@@ -304,7 +303,9 @@ async function initApp() {
     if (statusBadge) {
       statusBadge.textContent = useEmulatedBackend
         ? "En línea • Backend emulado en navegador"
-        : "En línea • Conectado a Node.js";
+        : health.aiEnabled
+          ? "En línea • Servidor Node.js + IA"
+          : "En línea • Servidor Node.js";
     }
   } catch (_) {
     if (statusBadge) {
