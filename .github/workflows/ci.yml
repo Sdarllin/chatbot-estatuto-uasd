@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 1. Descargar código del repositorio
+      - name: 1. Descargar codigo del repositorio
         uses: actions/checkout@v4
 
       - name: 2. Configurar Node.js 20
@@ -69,17 +69,26 @@ jobs:
           echo "Verificando interfaz en /..."
           curl -sf -I http://localhost:3000/ | head -n 5
 
-      - name: 5. Configurar GitHub Pages
+      - name: 5. Preparar archivos estaticos en ./public
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        run: |
+          set -e
+          mkdir -p public/data
+          if [ -d data ]; then
+            cp -r data/* public/data/
+          fi
+
+      - name: 6. Configurar GitHub Pages
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: actions/configure-pages@v5
 
-      - name: 6. Subir artefacto estático desde ./public
+      - name: 7. Subir artefacto estatico desde ./public
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
-      - name: 7. Desplegar en GitHub Pages
+      - name: 8. Desplegar en GitHub Pages
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         id: deployment
         uses: actions/deploy-pages@v4
